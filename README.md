@@ -1,6 +1,6 @@
-# CSDL thôn, tổ dân phố và trường học – 83 xã, phường (Sở Nội vụ TP Đà Nẵng)
+# CSDL thôn, tổ dân phố và trường học – 93 xã, phường (Sở Nội vụ TP Đà Nẵng)
 
-Web nhập liệu dùng chung cho 83 xã, phường của thành phố (trừ 83 xã, phường dùng CSDL riêng tại sonoivudanang/csdl-thon-truong).
+Web nhập liệu dùng chung cho 93 xã, phường của thành phố (trừ 93 xã, phường dùng CSDL riêng tại sonoivudanang/csdl-thon-truong).
 
 Nội dung thu thập:
 
@@ -13,8 +13,8 @@ Danh mục nạp sẵn: 1.311 thôn, tổ dân phố (theo kết quả sắp x�
 
 ## Cổng và máy chủ
 
-- Cổng nhập liệu (GitHub Pages): https://sonoivudanang.github.io/csdl-thon-truong-83xa/
-- Máy chủ: Google Apps Script "CSDL thon TDP truong hoc 83 xa - may chu" trên tài khoản Google của Sở; địa chỉ Web app ghi trong `config.js`.
+- Cổng nhập liệu (GitHub Pages): https://sonoivudanang.github.io/csdl-thon-truong/
+- Máy chủ: Google Apps Script "CSDL thon TDP truong hoc 93 xa - may chu (truoc day 83 xa)" trên tài khoản Google của Sở; địa chỉ Web app ghi trong `config.js`.
 - Dữ liệu: thư mục `CSDL_ThonTDP_83xa` trong Google Drive của tài khoản đó.
 
 ## Cấu trúc
@@ -23,7 +23,7 @@ Danh mục nạp sẵn: 1.311 thôn, tổ dân phố (theo kết quả sắp x�
 |---|---|
 | `index.html` | Giao diện (được tạo từ `src/App.src.html` bằng `src/build.py`) |
 | `config.js` | Địa chỉ Web app của Apps Script |
-| `maps/` | Bản đồ hành chính 83 xã, phường và ảnh thu nhỏ |
+| `maps/` | Bản đồ hành chính 93 xã, phường và ảnh thu nhỏ |
 | `apps-script/Code.gs` | Một file duy nhất dán vào Apps Script (ghép từ `src/server/`) |
 | `src/` | Mã nguồn: `App.src.html`, `server/*.gs`, `seed.json`, `build.py` |
 
