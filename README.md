@@ -1,3 +1,5 @@
+> **Đã gộp:** trang này chỉ chuyển hướng (giữ nguyên mã trong link) sang CSDL 93 xã, phường tại https://sonoivudanang.github.io/csdl-thon-truong/ (repo sonoivudanang/csdl-thon-truong). Mã nguồn mới nhất ở repo đó.
+
 # CSDL thôn, tổ dân phố và trường học – 93 xã, phường (Sở Nội vụ TP Đà Nẵng)
 
 Web nhập liệu dùng chung cho 93 xã, phường của thành phố (trừ 93 xã, phường dùng CSDL riêng tại sonoivudanang/csdl-thon-truong).
