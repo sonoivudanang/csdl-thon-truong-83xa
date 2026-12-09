@@ -1,5 +1,5 @@
 /**
- * CSDL THÔN, TỔ DÂN PHỐ VÀ TRƯỜNG HỌC – 10 XÃ, PHƯỜNG (Sở Nội vụ TP Đà Nẵng)
+ * CSDL THÔN, TỔ DÂN PHỐ VÀ TRƯỜNG HỌC – 83 XÃ, PHƯỜNG (Sở Nội vụ TP Đà Nẵng)
  * Máy chủ Google Apps Script (chỉ là API lưu dữ liệu vào Google Drive). Giao diện ở GitHub Pages.
  * File Code.gs này được ghép từ Code.gs, Rules.gs, Core.gs, Seed.gs bằng src/build.py.
  *
