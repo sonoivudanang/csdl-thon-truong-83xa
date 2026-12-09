@@ -1,0 +1,43 @@
+# Tải bản đồ PDF của các xã từ thư mục Drive (qua máy chủ Apps Script, chỉ mở tạm khi cài đặt)
+# và lưu vào nhánh ban-do-pdf để xử lý thành ảnh. Chạy khi sửa file tools/lay-ban-do.txt.
+name: Lay ban do PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/lay-ban-do.txt]
+permissions:
+  contents: write
+jobs:
+  lay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tai PDF
+        run: |
+          API=$(grep -o 'https://script.google.com/macros/s/[^"]*/exec' config.js)
+          mkdir -p /tmp/pdf
+          python3 - "$API" <<'PY'
+          import json, sys, base64, urllib.request, time
+          api = sys.argv[1]
+          get = lambda u: json.load(urllib.request.urlopen(u, timeout=300))
+          lst = get(api + "?action=pdflist")
+          assert lst.get("ok"), lst
+          print(len(lst["files"]), "file")
+          for f in lst["files"]:
+              for k in range(3):
+                  try:
+                      j = get(api + "?action=pdf&id=" + f["id"]); assert j.get("ok"), j
+                      open("/tmp/pdf/" + f["id"] + ".pdf", "wb").write(base64.b64decode(j["b64"])); break
+                  except Exception as e:
+                      print("thu lai", f["name"], e); time.sleep(5)
+          json.dump(lst["files"], open("/tmp/pdf/danh_sach.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          ls /tmp/pdf | wc -l
+      - name: Luu vao nhanh ban-do-pdf
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan ban-do-pdf
+          git rm -rq --cached . && rm -rf ./*
+          cp /tmp/pdf/* .
+          git add -A && git commit -qm "Bản đồ PDF 93 xã, phường" && git push -f origin ban-do-pdf
