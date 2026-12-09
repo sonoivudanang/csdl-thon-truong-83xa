@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="config.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSDL thôn, TDP và trường học – 83 xã, phường</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/800.css">
+<style>
+:root{
+  --red:#C8102E;--red2:#E5383B;--gold:#FFB703;--gold2:#FFD166;--navy:#0B2545;--blue:#1D4ED8;--sky:#0EA5E9;
+  --bg:#F2F4F9;--card:#fff;--line:#E2E8F0;--mut:#64748B;
+  --st-full:#16A34A;--st-part:#F59E0B;--st-pl3:#8B5CF6;--st-none:#EF4444;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 20px rgba(15,23,42,.06);
+  --c1:var(--navy);--c2:var(--blue)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;font-size:15px;background:var(--bg);color:#0F172A;line-height:1.45}
+a{color:var(--blue)}
+/* ---- đầu trang ---- */
+header{background:linear-gradient(110deg,#8E0B1F 0%,var(--red) 45%,var(--red2) 100%);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,3,.35),rgba(255,183,3,0) 70%);pointer-events:none}
+.logo{width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#8E0B1F;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 0 0 3px rgba(255,255,255,.35);flex:none}
+header .ht{flex:1;min-width:220px}
+header .org{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2);font-weight:600}
+header h1{font-size:20px;margin:1px 0 0;font-weight:800;line-height:1.25}
+header h1 small{display:block;font-size:13.5px;font-weight:400;opacity:.92;margin-top:2px}
+#sync{font-size:12.5px;background:rgba(0,0,0,.18);padding:5px 10px;border-radius:20px;z-index:1}
+header .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55);z-index:1}
+/* ---- thanh mục ---- */
+nav{background:#fff;box-shadow:0 2px 10px rgba(15,23,42,.06);display:flex;flex-wrap:wrap;gap:4px;padding:8px 14px;position:sticky;top:0;z-index:20}
+nav a{padding:8px 14px;color:#334155;text-decoration:none;border-radius:999px;font-weight:600;font-size:14.5px}
+nav a:hover{background:#F1F5F9}
+nav a.on{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 3px 10px rgba(200,16,46,.3)}
+main{padding:18px 18px 96px;max-width:1360px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 12px;color:var(--navy);font-weight:800;display:flex;align-items:center;gap:10px}
+.card h2::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(var(--red),var(--gold))}
+.card h3{font-size:16px;margin:0 0 8px;color:var(--navy)}
+/* ---- ô số liệu ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{border-radius:16px;padding:14px 16px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;font-size:14px}
+.kpi::after{content:"";position:absolute;right:-24px;bottom:-30px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14)}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.15}
+.kpi:nth-child(5n+1){background:linear-gradient(135deg,#1D4ED8,#3B82F6)}
+.kpi:nth-child(5n+2){background:linear-gradient(135deg,#059669,#22C55E)}
+.kpi:nth-child(5n+3){background:linear-gradient(135deg,#7C3AED,#A855F7)}
+.kpi:nth-child(5n+4){background:linear-gradient(135deg,#EA580C,#F59E0B)}
+.kpi:nth-child(5n+5){background:linear-gradient(135deg,#BE123C,#F43F5E)}
+.kpi.w{outline:3px solid #FECACA}
+/* ---- nút, ô nhập ---- */
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.btn{font:inherit;font-size:14.5px;font-weight:600;padding:8px 15px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.p{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(200,16,46,.28)}
+.btn.p:hover{filter:brightness(1.07);color:#fff}
+.btn.g{background:linear-gradient(135deg,#F59E0B,var(--gold));color:#3B2300;border-color:transparent}
+.btn.d{border-color:#FCA5A5;color:#B91C1C}
+.btn.s{padding:4px 10px;font-size:13.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px;width:100%;background:#fff;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+input[type=checkbox]{width:auto;transform:scale(1.25);margin-right:6px;accent-color:var(--red)}
+.bad{border-color:#DC2626!important;background:#FEF2F2!important}
+label.f{display:block;font-size:12.5px;color:#475569;margin-bottom:4px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 14px}
+.grid .w2{grid-column:span 2}
+/* ---- bảng ---- */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border-bottom:1px solid #EEF2F7;padding:9px 10px;vertical-align:top;font-size:14.5px;text-align:left}
+th{background:var(--navy);color:#fff;position:sticky;top:0;z-index:1;font-weight:600;font-size:13.5px}
+tbody tr:nth-child(even) td{background:#FAFBFD}
+tbody tr:hover td{background:#F1F5FF}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{background:#FFF7E0!important;font-weight:800}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;margin:1px 3px 1px 0}
+.t-ok{background:#DCFCE7;color:#166534}.t-bad{background:#FEE2E2;color:#991B1B}.t-mis{background:#F1F5F9;color:#475569}.t-warn{background:#FEF3C7;color:#92400E}.t-pl3{background:#EDE9FE;color:#5B21B6}
+.mut{color:var(--mut);font-size:13.5px}
+.prog{height:8px;background:#E2E8F0;border-radius:4px;overflow:hidden;min-width:70px;margin-top:4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#22C55E,#16A34A);border-radius:4px}
+/* ---- danh sách thôn ---- */
+.list a.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid #EEF2F7;color:#0F172A;text-decoration:none;border-left:5px solid var(--st-none)}
+.list a.row:hover,.list a.row.sel{background:#F1F5FF}
+.list a.row .nm{flex:1;min-width:200px;font-weight:600}
+.list a.row.s-full{border-left-color:var(--st-full)}.list a.row.s-part{border-left-color:var(--st-part)}.list a.row.s-pl3{border-left-color:var(--st-pl3)}
+/* ---- khối nhập ---- */
+.blk{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:linear-gradient(180deg,#FBFCFF,#fff)}
+.blk h4{margin:0 0 12px;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--navy)}
+.blk h4 .sp{flex:1}
+.errbox{border:1px solid #FCA5A5;background:#FEF2F2;color:#991B1B;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.errbox ul{margin:6px 0 0;padding-left:20px}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 -6px 20px rgba(15,23,42,.08);z-index:30}
+.savebar .sp{flex:1}
+#toast{position:fixed;right:18px;bottom:78px;background:var(--st-full);color:#fff;padding:11px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:60;max-width:90vw;font-weight:600}
+.login{max-width:460px;margin:60px auto}
+.ratio{font-weight:800}
+.hint{font-size:12.5px;color:var(--mut);margin-top:4px}
+.hint.chg{color:#B45309;font-weight:600}
+.tamcell input,.tamcell select{border-color:#F87171;background:#FFF1F2}
+.calc{padding:8px 10px;background:#F1F5F9;border-radius:10px;font-weight:700}
+.back{color:var(--blue);text-decoration:none;font-weight:600}
+/* ---- thẻ xã (Sở) ---- */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+a.xcard{display:block;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);color:#0F172A;text-decoration:none;transition:.18s}
+a.xcard:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,23,42,.14)}
+a.xcard .th{height:120px;background:#E2E8F0 center/cover no-repeat;position:relative}
+a.xcard .th span{position:absolute;left:10px;bottom:8px;background:rgba(11,37,69,.82);color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;font-size:14px}
+a.xcard .bd{padding:10px 12px 12px;font-size:13.5px}
+a.xcard .bd .ln{display:flex;justify-content:space-between;margin-top:6px}
+/* ---- bản đồ ---- */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.map{position:relative;height:74vh;min-height:420px;border-radius:16px;overflow:hidden;background:#E8EEF6;border:1px solid var(--line);box-shadow:var(--shadow);touch-action:none;user-select:none;cursor:grab}
+.map.drag{cursor:grabbing}.map.place{cursor:crosshair}
+.mapin{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mapin img{display:block;pointer-events:none;max-width:none}
+.pin{position:absolute;transform-origin:50% 50%;white-space:nowrap;font-size:12.5px;font-weight:700;color:#fff;background:var(--st-none);padding:3px 9px 3px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff;cursor:pointer;display:flex;align-items:center;gap:5px}
+.pin::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
+.pin.s-full{background:var(--st-full)}.pin.s-part{background:var(--st-part)}.pin.s-pl3{background:var(--st-pl3)}
+.pin:hover{z-index:5;filter:brightness(1.1)}
+.mapin.compact .pin:not(.sel):not(:hover){font-size:0;padding:0;width:16px;height:16px;justify-content:center;gap:0}
+.mapin.compact .pin:not(.sel):not(:hover)::before{width:6px;height:6px}
+.pin.sel{z-index:6;background:var(--navy);box-shadow:0 0 0 4px rgba(255,183,3,.85),0 4px 14px rgba(0,0,0,.4)}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:10}
+.mapctl button{width:38px;height:38px;border-radius:10px;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:20px;font-weight:700;color:var(--navy);cursor:pointer}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 12px;font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:10;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 80px)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mapmsg{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.3);display:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;position:sticky;top:70px;max-height:calc(100vh - 90px);display:flex;flex-direction:column}
+.panel .ph{padding:14px 16px;background:linear-gradient(135deg,var(--navy),#1E3A8A);color:#fff}
+.panel .ph h3{margin:0;font-size:18px;color:#fff}
+.panel .ph .mut{color:#CBD5E1}
+.panel .pb{padding:12px 16px;overflow:auto}
+.person{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.person .cd{font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.4px}
+.person .nm{font-weight:800;font-size:15px}
+.person.empty{border-style:dashed;color:var(--mut)}
+.sec{font-weight:800;color:var(--navy);margin:12px 0 6px;font-size:14px}
+.pl2row{display:flex;gap:8px;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #E2E8F0;font-size:13.5px}
+.warnbox{background:#F5F3FF;border:1px solid #DDD6FE;color:#4C1D95;border-radius:12px;padding:9px 11px;font-size:13.5px}
+.seg{display:inline-flex;background:#E2E8F0;border-radius:10px;padding:3px}
+.seg a{padding:6px 12px;border-radius:8px;color:#334155;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
+.seg a.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media(max-width:1000px){.mapwrap{grid-template-columns:1fr}.panel{position:static;max-height:none}.map{height:62vh}}
+@media(max-width:640px){
+  main{padding:12px 8px 100px}
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .w2{grid-column:1/-1}
+  th,td{font-size:13.5px;padding:6px}
+  header{padding:12px}
+  header h1{font-size:16px}
+  .logo{width:40px;height:40px;font-size:12px}
+  .savebar{flex-wrap:nowrap}.savebar #dirty{display:none}
+  .pin{font-size:11.5px}
+}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:grid;place-items:center;z-index:100;padding:16px}
+.mbox{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox p{margin:0 0 16px;font-size:16px}
+.demo{background:linear-gradient(90deg,#FFF4D6,#FFE7A3);color:#5C3B00;padding:8px 18px;font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #F5D27A}
+.demo b{color:#8E0B1F}
+@media print{header,nav,.savebar,.mapctl{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SNV</div>
+  <div class="ht"><div class="org">Sở Nội vụ thành phố Đà Nẵng</div>
+  <h1 id="ttl">CSDL thôn, tổ dân phố và trường học<small>83 xã, phường</small></h1></div>
+  <span id="sync"></span>
+  <button class="btn s" id="outBtn" style="display:none">Thoát</button>
+</header>
+<nav id="nav" style="display:none"></nav>
+<main id="main"><p class="mut">Đang tải…</p></main>
+<div id="toast"></div>
+<datalist id="dl-cd2"></datalist>
+<datalist id="dl-td"><option>Tốt nghiệp THPT</option><option>Trung cấp</option><option>Cao đẳng</option><option>Đại học</option><option>Thạc sĩ</option><option>THCS</option><option>Tiểu học</option></datalist>
+<script>
+/**
+ * QUY TẮC DỮ LIỆU DÙNG CHUNG cho máy chủ (Apps Script) và giao diện (App.html).
+ * File này được chép nguyên văn vào App.html khi đóng gói (build.py), nên chỉ sửa ở đây.
+ */
+var R = (function () {
+  var NAM_CHOT = 2026;               // năm tính tuổi (số liệu tính đến 30/11/2026)
+  var TUOI_MIN = 18, NAM_MIN = 1930;
+
+  // Phụ lục I: 3 chức danh mỗi thôn, tổ dân phố
+  var CD1 = [
+    { ma: 'BT', ten: 'Bí thư chi bộ' },
+    { ma: 'MT', ten: 'Trưởng ban công tác Mặt trận' },
+    { ma: 'TT', ten: 'Trưởng thôn / Tổ trưởng TDP' }
+  ];
+  // Phụ lục II: chức danh phó và người tham gia hoạt động (theo mẫu)
+  var CD2 = [
+    'Phó Bí thư chi bộ',
+    'Phó Trưởng thôn / Tổ phó TDP',
+    'Phó Trưởng ban công tác Mặt trận',
+    'Chi hội trưởng Hội Nông dân',
+    'Chi hội trưởng Hội Cựu chiến binh',
+    'Bí thư Chi đoàn thanh niên',
+    'Chi hội trưởng Hội Người cao tuổi',
+    'Chi hội trưởng Hội Phụ nữ'
+  ];
+  var HINH_THUC = ['Giơ tay', 'Bỏ phiếu kín', 'Phát phiếu lấy ý kiến hộ gia đình'];
+  var TINH_TRANG = ['Chưa tổ chức bầu', 'Bầu lại', 'Phát phiếu lấy ý kiến chưa đạt', 'Lâm thời', 'Điều chỉnh nhiệm kỳ'];
+  var GIOI = ['Nam', 'Nữ'];
+  var TAI_CU = ['Tái cử', 'Mới'];
+  var COLLS = ['thon', 'truong', 'pl1', 'pl2', 'pl3', 'ttxa'];
+
+  // Mẫu kê khai trường học theo TT 100/2026 (file Ra_soat_dia_phuong.xlsx): mỗi loại trường một sheet.
+  // cols: [cột Excel, tiêu đề, nhóm, kiểu (int | ck = C/K | sel = loại hình | calc = tự tính), ghi chú]
+  var KK = {"MN": {"sheet": "MN", "title": "KÊ KHAI VÀ TÍNH ĐỊNH MỨC SỐ LƯỢNG NGƯỜI LÀM VIỆC – CƠ SỞ GIÁO DỤC MẦM NON (TT 100/2026, Chương II)", "cols": [["D", "Số phân hiệu", "THÔNG TIN CHUNG", "int", "Nhập 0 nếu không có phân hiệu"], ["E", "Số điểm trường lẻ (KHÔNG tính trường chính và phân hiệu)", "THÔNG TIN CHUNG", "int", "Chỉ kê điểm trường lẻ; trường chính và phân hiệu đã tính riêng"], ["F", "Tổng số điểm trường (tự cộng: 1 trường chính + số phân hiệu + số điểm lẻ)", "THÔNG TIN CHUNG", "calc", "Tự tính – không nhập"], ["G", "Số nhóm 03–12 tháng", "NHÓM TRẺ", "int", ""], ["H", "Số nhóm 13–24 tháng", "NHÓM TRẺ", "int", ""], ["I", "Số nhóm 25–36 tháng", "NHÓM TRẺ", "int", ""], ["J", "Số lớp 3–4 tuổi", "LỚP MẪU GIÁO", "int", ""], ["K", "Số lớp 4–5 tuổi", "LỚP MẪU GIÁO", "int", ""], ["L", "Số lớp 5–6 tuổi", "LỚP MẪU GIÁO", "int", ""], ["M", "Số nhóm/lớp ở điểm trường chỉ có 01 nhóm/lớp không đủ trẻ", "LỚP MẪU GIÁO", "int", "Đ6 k5: mỗi nhóm/lớp này được 2,0 GV. KHÔNG kê nhóm/lớp này vào các cột số nhóm, số lớp ở trên"], ["N", "Trong đó: số nhóm/lớp ghép", "LỚP MẪU GIÁO", "int", "Chỉ để theo dõi"], ["O", "Có tổ chức cho trẻ học bán trú (C/K)", "ĐIỀU KIỆN KHÁC", "ck", "Đ7 k1b: điều kiện để trường có PH, ≥40 nhóm/lớp được 02 kế toán"], ["P", "Số trẻ ăn bán trú buổi trưa", "ĐIỀU KIỆN KHÁC", "int", ""], ["Q", "Số trẻ khuyết tật học hòa nhập", "ĐIỀU KIỆN KHÁC", "int", ""], ["R", "Số điểm (trường chính, phân hiệu) có trẻ KT hòa nhập", "ĐIỀU KIỆN KHÁC", "int", "Chỉ dùng khi trường có phân hiệu (Đ7 k2b)"], ["S", "Số lượng người làm việc được giao năm 2026 (viên chức)", "HIỆN TRẠNG", "int", "Theo QĐ giao SLNLV năm 2026 của UBND xã/phường"], ["T", "Số viên chức có mặt đến 01/12/2026", "HIỆN TRẠNG", "int", ""], ["U", "Số HĐ theo NĐ 111/NĐ 235 đang làm chuyên môn (GV, NV hỗ trợ)", "HIỆN TRẠNG", "int", "Không kể HĐ bảo vệ, phục vụ, cấp dưỡng theo khối lượng"]]}, "TH": {"sheet": "TH", "title": "KÊ KHAI VÀ TÍNH ĐỊNH MỨC SỐ LƯỢNG NGƯỜI LÀM VIỆC – TRƯỜNG TIỂU HỌC (TT 100/2026, Chương III)", "cols": [["D", "Loại hình trường", "THÔNG TIN CHUNG", "sel", "Chọn trong danh sách"], ["E", "Số phân hiệu", "THÔNG TIN CHUNG", "int", "Nhập 0 nếu không có phân hiệu"], ["F", "Số điểm trường lẻ (KHÔNG tính trường chính và phân hiệu)", "THÔNG TIN CHUNG", "int", "Chỉ kê điểm trường lẻ; trường chính và phân hiệu đã tính riêng"], ["G", "Tổng số điểm trường (tự cộng: 1 trường chính + số phân hiệu + số điểm lẻ)", "THÔNG TIN CHUNG", "calc", "Tự tính – không nhập"], ["H", "Số lớp học 2 buổi/ngày", "LỚP HỌC", "int", ""], ["I", "Số lớp học 1 buổi/ngày", "LỚP HỌC", "int", ""], ["J", "Số lớp dành cho người khuyết tật (lớp chuyên biệt, KHÔNG tính trong các cột lớp trên)", "LỚP HỌC", "int", "Đ3 k4: GV theo trường KT cấp TH (1,65/lớp); trường có lớp KT được cấp dưỡng (Đ11 k7)"], ["K", "Tổng số học sinh", "ĐIỀU KIỆN KHÁC", "int", ""], ["L", "Có tổ chức ăn, ở tập trung cho HS bán trú/nội trú (C/K)", "ĐIỀU KIỆN KHÁC", "ck", ""], ["M", "Số HS bán trú, nội trú", "ĐIỀU KIỆN KHÁC", "int", ""], ["N", "Số HS khuyết tật (học hòa nhập, hoặc HS của trường KT)", "ĐIỀU KIỆN KHÁC", "int", ""], ["O", "Số điểm (trường chính, phân hiệu) có HS KT hòa nhập", "ĐIỀU KIỆN KHÁC", "int", "Chỉ dùng khi trường có phân hiệu"], ["P", "Số lượng người làm việc được giao năm 2026 (viên chức)", "HIỆN TRẠNG", "int", "Theo QĐ giao SLNLV năm 2026 của UBND xã/phường"], ["Q", "Số viên chức có mặt đến 01/12/2026", "HIỆN TRẠNG", "int", ""], ["R", "Số HĐ theo NĐ 111/NĐ 235 đang làm chuyên môn (GV, NV hỗ trợ)", "HIỆN TRẠNG", "int", "Không kể HĐ bảo vệ, phục vụ, cấp dưỡng theo khối lượng"]]}, "THCS": {"sheet": "THCS", "title": "KÊ KHAI VÀ TÍNH ĐỊNH MỨC SỐ LƯỢNG NGƯỜI LÀM VIỆC – TRƯỜNG THCS (TT 100/2026, Chương IV)", "cols": [["D", "Loại hình trường", "THÔNG TIN CHUNG", "sel", "Chọn trong danh sách"], ["E", "Số phân hiệu", "THÔNG TIN CHUNG", "int", "Nhập 0 nếu không có phân hiệu"], ["F", "Số điểm trường lẻ (KHÔNG tính trường chính và phân hiệu)", "THÔNG TIN CHUNG", "int", "Chỉ kê điểm trường lẻ; trường chính và phân hiệu đã tính riêng"], ["G", "Tổng số điểm trường (tự cộng: 1 trường chính + số phân hiệu + số điểm lẻ)", "THÔNG TIN CHUNG", "calc", "Tự tính – không nhập"], ["H", "Số lớp", "LỚP HỌC", "int", ""], ["I", "Số lớp dành cho người khuyết tật (lớp chuyên biệt, KHÔNG tính trong các cột lớp trên)", "LỚP HỌC", "int", "Đ3 k4: GV theo trường KT cấp THCS (2,2/lớp); trường có lớp KT được cấp dưỡng (Đ15 k8)"], ["J", "Tổng số học sinh", "ĐIỀU KIỆN KHÁC", "int", ""], ["K", "Có tổ chức ăn, ở tập trung cho HS bán trú/nội trú (C/K)", "ĐIỀU KIỆN KHÁC", "ck", ""], ["L", "Số HS bán trú, nội trú (PTDTBT: số HS hưởng chính sách bán trú)", "ĐIỀU KIỆN KHÁC", "int", ""], ["M", "Số HS khuyết tật (học hòa nhập, hoặc HS của trường KT)", "ĐIỀU KIỆN KHÁC", "int", ""], ["N", "Số điểm (trường chính, phân hiệu) có HS KT hòa nhập", "ĐIỀU KIỆN KHÁC", "int", "Chỉ dùng khi trường có phân hiệu"], ["O", "Số lượng người làm việc được giao năm 2026 (viên chức)", "HIỆN TRẠNG", "int", "Theo QĐ giao SLNLV năm 2026 của UBND xã/phường"], ["P", "Số viên chức có mặt đến 01/12/2026", "HIỆN TRẠNG", "int", ""], ["Q", "Số HĐ theo NĐ 111/NĐ 235 đang làm chuyên môn (GV, NV hỗ trợ)", "HIỆN TRẠNG", "int", "Không kể HĐ bảo vệ, phục vụ, cấp dưỡng theo khối lượng"]]}, "THTHCS": {"sheet": "TH-THCS", "title": "KÊ KHAI VÀ TÍNH ĐỊNH MỨC SỐ LƯỢNG NGƯỜI LÀM VIỆC – TRƯỜNG TH&THCS (nhiều cấp học, TT 100/2026 Đ3 k5)", "cols": [["D", "Loại hình trường", "THÔNG TIN CHUNG", "sel", "Chọn trong danh sách"], ["E", "Số phân hiệu", "THÔNG TIN CHUNG", "int", "Nhập 0 nếu không có phân hiệu"], ["F", "Số điểm trường lẻ (KHÔNG tính trường chính và phân hiệu)", "THÔNG TIN CHUNG", "int", "Chỉ kê điểm trường lẻ; trường chính và phân hiệu đã tính riêng"], ["G", "Tổng số điểm trường (tự cộng: 1 trường chính + số phân hiệu + số điểm lẻ)", "THÔNG TIN CHUNG", "calc", "Tự tính – không nhập"], ["H", "Số lớp TH học 2 buổi/ngày", "LỚP HỌC", "int", ""], ["I", "Số lớp TH học 1 buổi/ngày", "LỚP HỌC", "int", ""], ["J", "Số lớp THCS", "LỚP HỌC", "int", ""], ["K", "Số lớp dành cho người KT cấp TH (không tính trong cột lớp TH)", "LỚP HỌC", "int", "Đ3 k4: 1,65 GV/lớp"], ["L", "Số lớp dành cho người KT cấp THCS (không tính trong cột lớp THCS)", "LỚP HỌC", "int", "Đ3 k4: 2,2 GV/lớp"], ["M", "Tổng số học sinh", "ĐIỀU KIỆN KHÁC", "int", ""], ["N", "Có tổ chức ăn, ở tập trung cho HS bán trú/nội trú (C/K)", "ĐIỀU KIỆN KHÁC", "ck", ""], ["O", "Số HS bán trú, nội trú (cả 2 cấp)", "ĐIỀU KIỆN KHÁC", "int", ""], ["P", "Số HS khuyết tật (học hòa nhập, hoặc HS của trường KT)", "ĐIỀU KIỆN KHÁC", "int", ""], ["Q", "Số điểm (trường chính, phân hiệu) có HS KT hòa nhập", "ĐIỀU KIỆN KHÁC", "int", "Chỉ dùng khi trường có phân hiệu"], ["R", "Số lượng người làm việc được giao năm 2026 (viên chức)", "HIỆN TRẠNG", "int", "Theo QĐ giao SLNLV năm 2026 của UBND xã/phường"], ["S", "Số viên chức có mặt đến 01/12/2026", "HIỆN TRẠNG", "int", ""], ["T", "Số HĐ theo NĐ 111/NĐ 235 đang làm chuyên môn (GV, NV hỗ trợ)", "HIỆN TRẠNG", "int", "Không kể HĐ bảo vệ, phục vụ, cấp dưỡng theo khối lượng"]]}};
+  var LOAI_HINH = ['Thường', 'PTDT bán trú', 'PTDT nội trú'];
+  var LOAI_TEN = { MN: 'Mầm non, mẫu giáo', TH: 'Tiểu học', THCS: 'Trung học cơ sở', THTHCS: 'TH và THCS' };
+  // cột theo vai trò trong từng loại: phân hiệu, điểm lẻ, tự cộng, có bán trú (C/K), số HS bán trú, HS khuyết tật, số điểm có HS KT, HĐ
+  var KR = {
+    MN: { ph: 'D', le: 'E', tong: 'F', ck: 'O', bt: 'P', kt: 'Q', ktd: 'R', ghep: ['M', 'N'], tuyChon: ['U'] },
+    TH: { ph: 'E', le: 'F', tong: 'G', ck: 'L', bt: 'M', kt: 'N', ktd: 'O', tuyChon: ['R'] },
+    THCS: { ph: 'E', le: 'F', tong: 'G', ck: 'K', bt: 'L', kt: 'M', ktd: 'N', tuyChon: ['Q'] },
+    THTHCS: { ph: 'E', le: 'F', tong: 'G', ck: 'N', bt: 'O', kt: 'P', ktd: 'Q', tuyChon: ['T'] }
+  };
+
+  function blank(v) { return v === null || v === undefined || String(v).trim() === ''; }
+  function toInt(v) {
+    if (blank(v)) return null;
+    var s = String(v).replace(/[\s.,]/g, '');
+    return /^-?\d+$/.test(s) ? parseInt(s, 10) : NaN;
+  }
+  function toPct(v) {
+    if (blank(v)) return null;
+    var n = Number(v);
+    return isNaN(n) ? NaN : Math.round(n * 100) / 100;
+  }
+  function normPhone(v) { return blank(v) ? '' : String(v).replace(/[\s.\-()]/g, '').replace(/^\+84/, '0'); }
+  function str(v, max) { return blank(v) ? '' : String(v).trim().slice(0, max || 300); }
+
+  // Chuẩn hóa bản ghi trước khi kiểm tra và lưu (cả hai phía làm như nhau)
+  function clean(coll, r) {
+    var o = { id: str(r.id, 80), xa: str(r.xa, 40) };
+    var person = function () {
+      o.thon = str(r.thon, 80); o.hoTen = str(r.hoTen, 100); o.namSinh = toInt(r.namSinh);
+      o.gioiTinh = str(r.gioiTinh, 5); o.dangVien = r.dangVien === true || r.dangVien === 'x' || r.dangVien === 'X';
+      o.trinhDo = str(r.trinhDo, 200); o.ngheNghiep = str(r.ngheNghiep, 200); o.kiemNhiem = str(r.kiemNhiem, 200);
+      o.sdt = normPhone(r.sdt); o.ghiChu = str(r.ghiChu, 300);
+    };
+    if (coll === 'thon') {
+      o.ten = str(r.ten, 150); o.stt = toInt(r.stt); o.soHo = toInt(r.soHo); o.soDaiDien = toInt(r.soDaiDien);
+      o.mapX = toPct(r.mapX); o.mapY = toPct(r.mapY);  // vị trí trên bản đồ của xã (% chiều rộng, chiều cao ảnh)
+    } else if (coll === 'truong') {
+      o.ten = str(r.ten, 200); o.stt = toInt(r.stt); o.loai = str(r.loai, 10); o.ghiChu = str(r.ghiChu, 500);
+      o.goc = r.goc || null; o.tam = Array.isArray(r.tam) ? r.tam.slice(0, 30) : []; o.cu = r.cu || null;
+      o.daRS = r.daRS === true; o.kk = {};
+      var sch = KK[o.loai];
+      if (sch) sch.cols.forEach(function (c) {
+        var v = (r.kk || {})[c[0]];
+        if (c[3] === 'int') o.kk[c[0]] = toInt(v);
+        else if (c[3] === 'ck' || c[3] === 'sel') o.kk[c[0]] = blank(v) ? '' : String(v).trim().toUpperCase() === 'C' || String(v).trim().toUpperCase() === 'K' ? String(v).trim().toUpperCase() : String(v).trim();
+      });
+    } else if (coll === 'pl1') {
+      person(); o.cd = str(r.cd, 5); o.taiCu = str(r.taiCu, 10);
+      o.hinhThuc = str(r.hinhThuc, 60); o.soTanThanh = toInt(r.soTanThanh);
+    } else if (coll === 'pl2') {
+      person(); o.chucDanh = str(r.chucDanh, 120); o.stt = toInt(r.stt);
+    } else if (coll === 'pl3') {
+      o.thon = str(r.thon, 80); o.tinhTrang = str(r.tinhTrang, 60); o.nguyenNhan = str(r.nguyenNhan, 500);
+      o.lamThoi = str(r.lamThoi, 300); o.duKien = str(r.duKien, 300); o.deXuat = str(r.deXuat, 500);
+    } else if (coll === 'ttxa') {
+      o.nguoiLap = str(r.nguoiLap, 100); o.chucVu = str(r.chucVu, 100); o.sdt = normPhone(r.sdt);
+      o.hoanThanh = r.hoanThanh === true; o.ghiChu = str(r.ghiChu, 500);
+    }
+    return o;
+  }
+
+  function nonNeg(errs, f, label, v) {
+    if (v === null) return;
+    if (isNaN(v)) errs.push({ f: f, msg: label + ': phải là số nguyên' });
+    else if (v < 0) errs.push({ f: f, msg: label + ': không được âm' });
+  }
+  function checkPerson(errs, r) {
+    if (blank(r.hoTen)) errs.push({ f: 'hoTen', msg: 'Họ và tên: bắt buộc nhập' });
+    if (r.namSinh === null) errs.push({ f: 'namSinh', msg: 'Năm sinh: bắt buộc nhập' });
+    else if (isNaN(r.namSinh) || r.namSinh < NAM_MIN || r.namSinh > NAM_CHOT - TUOI_MIN)
+      errs.push({ f: 'namSinh', msg: 'Năm sinh: phải từ ' + NAM_MIN + ' đến ' + (NAM_CHOT - TUOI_MIN) + ' (đủ 18 tuổi)' });
+    if (GIOI.indexOf(r.gioiTinh) < 0) errs.push({ f: 'gioiTinh', msg: 'Giới tính: chọn Nam hoặc Nữ' });
+    if (r.sdt && !/^0\d{9}$/.test(r.sdt)) errs.push({ f: 'sdt', msg: 'Số điện thoại: phải gồm 10 chữ số, bắt đầu bằng 0' });
+  }
+
+  /**
+   * Kiểm tra một bản ghi đã chuẩn hóa. ctx = { thon: bản ghi thôn (với pl1, pl2, pl3) }.
+   * Trả về mảng lỗi [{f, msg}]; rỗng là hợp lệ.
+   */
+  function validate(coll, r, ctx) {
+    var errs = [];
+    ctx = ctx || {};
+    if (COLLS.indexOf(coll) < 0) return [{ f: '', msg: 'Loại dữ liệu không hợp lệ' }];
+    if (!r.id) errs.push({ f: 'id', msg: 'Thiếu mã bản ghi' });
+    if (coll === 'thon') {
+      if (blank(r.ten)) errs.push({ f: 'ten', msg: 'Tên thôn, tổ dân phố: bắt buộc nhập' });
+      nonNeg(errs, 'soHo', 'Quy mô hộ gia đình', r.soHo);
+      nonNeg(errs, 'soDaiDien', 'Tổng số đại diện hộ gia đình', r.soDaiDien);
+      [['mapX', r.mapX], ['mapY', r.mapY]].forEach(function (p) {
+        if (p[1] !== null && (isNaN(p[1]) || p[1] < 0 || p[1] > 100)) errs.push({ f: p[0], msg: 'Vị trí trên bản đồ không hợp lệ' });
+      });
+    } else if (coll === 'truong') {
+      if (blank(r.ten)) errs.push({ f: 'ten', msg: 'Tên trường: bắt buộc nhập' });
+      var sc = KK[r.loai], kr = KR[r.loai];
+      if (!sc) { errs.push({ f: 'loai', msg: 'Loại trường không hợp lệ' }); return errs; }
+      var lab = function (col) { for (var x = 0; x < sc.cols.length; x++) if (sc.cols[x][0] === col) return sc.cols[x][1].replace(/\s*\(.*$/, ''); return col; };
+      var k = r.kk;
+      sc.cols.forEach(function (c) {
+        var col = c[0], v = k[col];
+        if (c[3] === 'int') nonNeg(errs, col, lab(col), v);
+        if (c[3] === 'ck' && v && v !== 'C' && v !== 'K') errs.push({ f: col, msg: lab(col) + ': ghi C (có) hoặc K (không)' });
+        if (c[3] === 'sel' && v && LOAI_HINH.indexOf(v) < 0) errs.push({ f: col, msg: lab(col) + ': chọn trong danh sách' });
+        // xác nhận đã rà soát: các ô phải được nhập (được nhập 0); ô điều kiện xét bên dưới
+        if (r.daRS && c[3] !== 'calc' && (v === null || v === '') && col !== kr.bt && col !== kr.ktd && kr.tuyChon.indexOf(col) < 0)
+          errs.push({ f: col, msg: lab(col) + ': cần nhập trước khi xác nhận đã rà soát (không có thì ghi 0' + (c[3] === 'ck' ? ', hoặc K' : '') + ')' });
+      });
+      if (k[kr.ck] === 'K' && k[kr.bt] > 0) errs.push({ f: kr.bt, msg: lab(kr.bt) + ': trường không tổ chức bán trú, nội trú (K) thì không có học sinh bán trú' });
+      if (r.daRS && k[kr.ck] === 'C' && k[kr.bt] === null) errs.push({ f: kr.bt, msg: lab(kr.bt) + ': cần nhập vì trường có tổ chức bán trú, nội trú' });
+      if (k[kr.kt] > 0 && !(k[kr.ktd] > 0)) errs.push({ f: kr.ktd, msg: lab(kr.ktd) + ': có học sinh khuyết tật thì phải có ít nhất 1 điểm' });
+      if (k[kr.ktd] > 1 + (k[kr.ph] || 0)) errs.push({ f: kr.ktd, msg: lab(kr.ktd) + ': không vượt quá 1 trường chính + số phân hiệu (' + (1 + (k[kr.ph] || 0)) + ')' });
+      if (kr.ghep && k[kr.ghep[1]] > (k[kr.ghep[0]] || 0)) errs.push({ f: kr.ghep[1], msg: 'Số nhóm/lớp ghép không vượt quá số nhóm/lớp ở điểm trường chỉ có 01 nhóm/lớp' });
+    } else if (coll === 'pl1' || coll === 'pl2') {
+      if (!r.thon) errs.push({ f: 'thon', msg: 'Thiếu thôn, tổ dân phố' });
+      if (coll === 'pl1' && !CD1.some(function (c) { return c.ma === r.cd; })) errs.push({ f: 'cd', msg: 'Chức danh không hợp lệ' });
+      if (coll === 'pl2' && blank(r.chucDanh)) errs.push({ f: 'chucDanh', msg: 'Chức danh: bắt buộc nhập' });
+      checkPerson(errs, r);
+      if (coll === 'pl1') {
+        if (r.taiCu && TAI_CU.indexOf(r.taiCu) < 0) errs.push({ f: 'taiCu', msg: 'Tái cử / Mới: chọn trong danh sách' });
+        if (r.hinhThuc && HINH_THUC.indexOf(r.hinhThuc) < 0) errs.push({ f: 'hinhThuc', msg: 'Hình thức bầu: chọn trong danh sách' });
+        nonNeg(errs, 'soTanThanh', 'Số đại diện hộ tán thành', r.soTanThanh);
+        var tong = ctx.thon ? ctx.thon.soHo : null;   // tỷ lệ tán thành tính theo quy mô hộ gia đình
+        if (r.soTanThanh > 0 && tong !== null && tong !== undefined && r.soTanThanh > tong)
+          errs.push({ f: 'soTanThanh', msg: 'Số tán thành (' + r.soTanThanh + ') lớn hơn quy mô hộ gia đình của thôn (' + tong + ' hộ)' });
+      }
+    } else if (coll === 'pl3') {
+      if (!r.thon) errs.push({ f: 'thon', msg: 'Thiếu thôn, tổ dân phố' });
+      if (TINH_TRANG.indexOf(r.tinhTrang) < 0) errs.push({ f: 'tinhTrang', msg: 'Tình trạng: chọn trong danh sách' });
+      if (r.tinhTrang === 'Lâm thời' && blank(r.lamThoi)) errs.push({ f: 'lamThoi', msg: 'Lâm thời: nhập người được chỉ định' });
+    } else if (coll === 'ttxa') {
+      if (r.sdt && !/^0\d{9}$/.test(r.sdt)) errs.push({ f: 'sdt', msg: 'Số điện thoại: phải gồm 10 chữ số, bắt đầu bằng 0' });
+      if (r.hoanThanh && (blank(r.nguoiLap) || blank(r.sdt))) errs.push({ f: 'nguoiLap', msg: 'Xác nhận hoàn thành: cần nhập người lập biểu và số điện thoại' });
+    }
+    return errs;
+  }
+
+  function tongDiem(r) { var kr = KR[r.loai], k = r.kk || {}; return kr ? 1 + (k[kr.ph] || 0) + (k[kr.le] || 0) : null; }
+  function tyLe(r, thon) {
+    var t = thon && thon.soHo;
+    return t > 0 && r && r.soTanThanh !== null && r.soTanThanh !== undefined ? r.soTanThanh / t : null;
+  }
+
+  return { NAM_CHOT: NAM_CHOT, CD1: CD1, CD2: CD2, HINH_THUC: HINH_THUC, TINH_TRANG: TINH_TRANG, GIOI: GIOI, TAI_CU: TAI_CU,
+    COLLS: COLLS, KK: KK, KR: KR, LOAI_HINH: LOAI_HINH, LOAI_TEN: LOAI_TEN, tongDiem: tongDiem, clean: clean, validate: validate, tyLe: tyLe, toInt: toInt, blank: blank };
+})();
+
+</script>
+<script>
+/**
+ * XỬ LÝ DỮ LIỆU THUẦN (không đụng Drive) – dùng chung cho máy chủ và chế độ chạy thử trên trình duyệt.
+ * db = { rev, updated, dm: { xa: [] }, data: { thon, truong, pl1, pl2, pl3, ttxa } }
+ */
+var Core = (function () {
+  function emptyDb(seed) {
+    var db = { rev: 0, updated: new Date().toISOString(), dm: { xa: seed.xa }, data: {} };
+    R.COLLS.forEach(function (c) { db.data[c] = []; });
+    seed.thon.forEach(function (t) { db.data.thon.push(R.clean('thon', t)); });
+    seedTruong(db, seed);
+    return db;
+  }
+  // Danh sách trường theo mẫu TT 100: số liệu trong file mẫu là số đầu kỳ (goc), xã rà soát sửa trực tiếp (kk)
+  function seedTruong(db, seed) {
+    db.data.truong = seed.truong.map(function (t) {
+      var r = R.clean('truong', t); r.goc = JSON.parse(JSON.stringify(r.kk)); r.tam = t.tam || []; return r;
+    });
+    db.migr = db.migr || {}; db.migr.tt100 = 1;
+  }
+  /**
+   * Chuyển dữ liệu trường học kiểu cũ sang mẫu TT 100 (chạy một lần khi máy chủ đọc dữ liệu).
+   * Bản ghi cũ được cất nguyên vào db.truongCu; số liệu xã đã nhập (phân hiệu, điểm trường, số học sinh,
+   * số người làm việc) được chép sang trường trùng tên và ghi lại ở r.cu để xã đối chiếu.
+   */
+  function migrate(db, seed) {
+    if (db.migr && db.migr.tt100) return false;
+    var cu = db.data.truong || [];
+    db.truongCu = (db.truongCu || []).concat(cu);
+    seedTruong(db, seed);
+    var norm = function (s) { return String(s || '').toLowerCase().replace(/tiểu học/g, 'th').replace(/\s+/g, ' ').trim(); };
+    var MAP = { MN: { phanHieu: 'D', diemTruong: 'E', nguoiLV: 'S' }, TH: { phanHieu: 'E', diemTruong: 'F', soHS: 'K', nguoiLV: 'P' },
+      THCS: { phanHieu: 'E', diemTruong: 'F', soHS: 'J', nguoiLV: 'O' }, THTHCS: { phanHieu: 'E', diemTruong: 'F', soHS: 'M', nguoiLV: 'R' } };
+    cu.forEach(function (o) {
+      var rs = o.rs || {};
+      if (!Object.keys(rs).some(function (k) { return rs[k] !== null && rs[k] !== undefined; })) return;
+      var t = db.data.truong.filter(function (x) { return x.xa === o.xa && norm(x.ten) === norm(o.ten); })[0];
+      if (!t) return;
+      var m = MAP[t.loai];
+      Object.keys(m).forEach(function (k) { if (rs[k] !== null && rs[k] !== undefined) t.kk[m[k]] = rs[k]; });
+      t.cu = { rs: rs, capNhat: o.capNhat };
+      t.capNhat = o.capNhat; t.nguoi = o.nguoi;
+    });
+    return true;
+  }
+
+  // Phần dữ liệu một vai trò được xem: Sở xem tất cả, xã chỉ xem xã mình
+  function view(db, role, xa) {
+    var out = { rev: db.rev, updated: db.updated, role: role, xa: xa || null,
+      dm: { xa: role === 'admin' ? db.dm.xa : db.dm.xa.filter(function (x) { return x.ma === xa; }) }, data: {} };
+    R.COLLS.forEach(function (c) {
+      out.data[c] = role === 'admin' ? db.data[c] : db.data[c].filter(function (r) { return r.xa === xa; });
+    });
+    return out;
+  }
+
+  function find(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return i; return -1; }
+
+  /**
+   * Áp dụng một lô thay đổi: kiểm tra hết rồi mới ghi (có lỗi thì không ghi gì).
+   * ops = [{ coll, type: 'put' | 'del', rec }]
+   * Trả về { ok, errors: [{ i, ten, errs }] }
+   */
+  function apply(db, ops, role, xa, who) {
+    var errors = [], todo = [];
+    if (!Array.isArray(ops) || !ops.length) return { ok: false, errors: [{ i: -1, ten: '', errs: [{ msg: 'Không có thay đổi' }] }] };
+    if (ops.length > 500) return { ok: false, errors: [{ i: -1, ten: '', errs: [{ msg: 'Quá nhiều thay đổi trong một lần lưu' }] }] };
+    // thôn mới/đổi trong cùng lô (để PL I kiểm tra số tán thành theo số đại diện vừa nhập)
+    var pendingThon = {};
+    ops.forEach(function (op) { if (op && op.coll === 'thon' && op.type === 'put' && op.rec) pendingThon[op.rec.id] = R.clean('thon', op.rec); });
+
+    ops.forEach(function (op, i) {
+      var bad = function (msg, ten) { errors.push({ i: i, ten: ten || '', errs: [{ msg: msg }] }); };
+      if (!op || R.COLLS.indexOf(op.coll) < 0 || !op.rec || (op.type !== 'put' && op.type !== 'del')) return bad('Thao tác không hợp lệ');
+      var arr = db.data[op.coll], idx = find(arr, op.rec.id), old = idx >= 0 ? arr[idx] : null;
+      var useXa = role === 'admin' ? (op.rec.xa || (old && old.xa)) : xa;
+      if (!db.dm.xa.some(function (x) { return x.ma === useXa; })) return bad('Xã, phường không hợp lệ');
+      if (old && old.xa !== useXa) return bad('Bản ghi thuộc xã, phường khác');
+
+      if (op.type === 'del') {
+        if (!old) return; // đã xóa rồi
+        if (op.coll === 'truong' && old.goc && role !== 'admin') return bad('Trường có trong danh sách gốc: không xóa; nếu đã sáp nhập, giải thể thì ghi vào ô Ghi chú', old.ten);
+        todo.push({ op: op, idx: idx });
+        return;
+      }
+      var rec = R.clean(op.coll, op.rec);
+      rec.xa = useXa;
+      if (op.coll === 'truong') {
+        // số liệu đầu kỳ, ô tạm tính và số liệu cũ do máy chủ giữ; trường đã có thì không đổi loại
+        rec.goc = old ? old.goc : null; rec.tam = old ? old.tam : []; rec.cu = old ? old.cu : null;
+        if (old) rec.loai = old.loai;
+      }
+      var thon = null;
+      if (op.coll === 'pl1' || op.coll === 'pl2' || op.coll === 'pl3') {
+        thon = pendingThon[rec.thon] || db.data.thon[find(db.data.thon, rec.thon)];
+        if (!thon || thon.xa !== useXa) return bad('Thôn, tổ dân phố không thuộc xã, phường này', rec.hoTen);
+        if (op.coll === 'pl1' && rec.id !== rec.thon + '|' + rec.cd) return bad('Mã bản ghi Phụ lục I không hợp lệ', rec.hoTen);
+        if (op.coll === 'pl3' && rec.id !== rec.thon) return bad('Mã bản ghi Phụ lục III không hợp lệ');
+      }
+      if (op.coll === 'ttxa' && rec.id !== useXa) return bad('Mã bản ghi không hợp lệ');
+      var errs = R.validate(op.coll, rec, { thon: thon });
+      if (errs.length) return errors.push({ i: i, ten: rec.hoTen || rec.ten || '', errs: errs });
+      rec.capNhat = new Date().toISOString();
+      rec.nguoi = who || role;
+      todo.push({ op: op, rec: rec });
+    });
+    if (errors.length) return { ok: false, errors: errors };
+
+    todo.forEach(function (t) {
+      var arr = db.data[t.op.coll];
+      if (t.op.type === 'del') {
+        var i = find(arr, t.op.rec.id);
+        if (i < 0) return;
+        var gone = arr.splice(i, 1)[0];
+        if (t.op.coll === 'thon') ['pl1', 'pl2', 'pl3'].forEach(function (c) {
+          db.data[c] = db.data[c].filter(function (r) { return r.thon !== gone.id; });
+        });
+      } else {
+        var j = find(arr, t.rec.id);
+        if (j >= 0) arr[j] = t.rec; else arr.push(t.rec);
+      }
+    });
+    db.rev = (db.rev || 0) + 1;
+    db.updated = new Date().toISOString();
+    return { ok: true, errors: [] };
+  }
+
+  return { emptyDb: emptyDb, view: view, apply: apply, migrate: migrate };
+})();
+
+</script>
+<script>
+
+/* =====================================================================
+   GIAO DIỆN
+   ===================================================================== */
+const API = window.__API__ || "";
+const DEMO = !!window.__DEMO_SEED__;
+const LS_KEY = "csdl_thon10_key";
+const MEM = {};
+const LS = { // localStorage có thể bị chặn (trình duyệt riêng tư, khung nhúng): dùng tạm bộ nhớ
+  getItem: k => { try { return localStorage.getItem(k); } catch (e){ return k in MEM ? MEM[k] : null; } },
+  setItem: (k, v) => { try { localStorage.setItem(k, v); } catch (e){ MEM[k] = String(v); } },
+  removeItem: k => { try { localStorage.removeItem(k); } catch (e){ delete MEM[k]; } }
+};
+let KEY = "", S = null, IX = null, DIRTY = false, ERR = null;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clone = o => JSON.parse(JSON.stringify(o));
+const fmtN = n => n === null || n === undefined || n === "" || isNaN(n) ? "" : Number(n).toLocaleString("vi-VN");
+const fmtP = n => n === null || n === undefined ? "" : (n * 100).toLocaleString("vi-VN", {maximumFractionDigits: 1}) + "%";
+const fmtT = s => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? "" : d.toLocaleString("vi-VN", {hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric"}); };
+const CDT = Object.fromEntries(R.CD1.map(c => [c.ma, c.ten]));
+$("#dl-cd2").innerHTML = R.CD2.map(c => `<option>${esc(c)}</option>`).join("");
+
+function toast(t, bad){ const el = $("#toast"); el.textContent = t; el.style.background = bad ? "#DC2626" : "var(--st-full)"; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", bad ? 6000 : 2500); }
+// hộp hỏi xác nhận tự vẽ (confirm/alert của trình duyệt bị chặn trong một số khung nhúng)
+function ask(msg, okText = "Đồng ý", onlyOk = false){
+  return new Promise(res => {
+    const d = document.createElement("div"); d.className = "modal";
+    d.innerHTML = `<div class="mbox"><p>${esc(msg)}</p><div class="bar" style="justify-content:flex-end;margin:0">${onlyOk ? "" : `<button class="btn" data-a="0">Hủy</button>`}<button class="btn p" data-a="1">${esc(okText)}</button></div></div>`;
+    d.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { d.remove(); res(b.dataset.a === "1"); });
+    document.body.appendChild(d); d.querySelector(".btn.p").focus();
+  });
+}
+const say = msg => ask(msg, "Đã hiểu", true);
+function setSync(t){ $("#sync").textContent = t; }
+
+/* ---------------- kết nối máy chủ ---------------- */
+const DEMO_DB = "csdl_thon10_demo_db";
+function demoDb(){
+  const s = LS.getItem(DEMO_DB); if (s) return JSON.parse(s);
+  const db = Core.emptyDb(window.__DEMO_SEED__);
+  const sm = window.__DEMO_SAMPLE__ || [];
+  for (let i = 0; i < sm.length; i += 400){ const r = Core.apply(db, sm.slice(i, i + 400), "admin", null, "Dữ liệu mẫu"); if (!r.ok) console.warn("Dữ liệu mẫu lỗi", JSON.stringify(r.errors.slice(0, 3))); }
+  LS.setItem(DEMO_DB, JSON.stringify(db)); return db;
+}
+if (DEMO){
+  const b = document.createElement("div"); b.className = "demo";
+  b.innerHTML = `<span><b>BẢN DÙNG THỬ</b> · Dữ liệu mẫu (họ tên, số điện thoại là giả định), chỉ lưu trên trình duyệt của bạn, không gửi đi đâu.</span><span style="flex:1"></span><button class="btn s" id="demoReset">Đặt lại dữ liệu mẫu</button>`;
+  document.querySelector("header").after(b);
+  b.querySelector("#demoReset").onclick = async () => { if (!(await ask("Xóa mọi thay đổi bạn đã nhập và nạp lại dữ liệu mẫu?", "Đặt lại"))) return; LS.removeItem(DEMO_DB); DIRTY = false; S ? start() : null; toast("Đã nạp lại dữ liệu mẫu"); };
+}
+function demoWho(k){ if (k === "demo-so") return {role: "admin", xa: null}; const x = (window.__DEMO_SEED__.xa.find(x => "demo-" + x.ma === k)); return x ? {role: "xa", xa: x.ma} : null; }
+async function apiGet(k){
+  if (DEMO){ const w = demoWho(k); if (!w) return {ok: false, error: "Mã truy cập không đúng"}; return {ok: true, state: Core.view(demoDb(), w.role, w.xa)}; }
+  const r = await fetch(API + "?action=load&k=" + encodeURIComponent(k));
+  return r.json();
+}
+async function apiPost(body){
+  if (DEMO){
+    const w = demoWho(KEY), db = demoDb();
+    if (body.action === "save"){ const res = Core.apply(db, body.ops, w.role, w.xa, w.role === "admin" ? "Sở Nội vụ" : w.xa); if (!res.ok) return res; LS.setItem(DEMO_DB, JSON.stringify(db)); return {ok: true, state: Core.view(db, w.role, w.xa)}; }
+    if (body.action === "keys") return {ok: true, keys: Object.fromEntries(db.dm.xa.map(x => [x.ma, "demo-" + x.ma]))};
+    if (body.action === "sheet") return {ok: false, error: "Bản chạy thử không có Google Sheet"};
+    return {ok: false, error: "Bản chạy thử không hỗ trợ chức năng này"};
+  }
+  const r = await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(Object.assign({k: KEY}, body))});
+  return r.json();
+}
+function setState(st){
+  S = st;
+  const by = (arr, f) => { const m = {}; arr.forEach(r => (m[f(r)] = m[f(r)] || []).push(r)); return m; };
+  const d = S.data;
+  d.thon.sort((a, b) => (a.stt ?? 9999) - (b.stt ?? 9999) || a.ten.localeCompare(b.ten, "vi"));
+  d.truong.sort((a, b) => (a.stt ?? 9999) - (b.stt ?? 9999));
+  d.pl2.sort((a, b) => (a.stt ?? 9999) - (b.stt ?? 9999));
+  IX = {
+    thon: Object.fromEntries(d.thon.map(t => [t.id, t])), thonXa: by(d.thon, r => r.xa),
+    pl1: Object.fromEntries(d.pl1.map(r => [r.id, r])), pl2: by(d.pl2, r => r.thon), pl3: Object.fromEntries(d.pl3.map(r => [r.thon, r])),
+    truongXa: by(d.truong, r => r.xa), tt: Object.fromEntries(d.ttxa.map(r => [r.xa, r])), xa: Object.fromEntries(S.dm.xa.map(x => [x.ma, x]))
+  };
+  setSync((DEMO ? "Bản chạy thử · " : "") + "Cập nhật " + fmtT(S.updated));
+}
+async function save(ops, okMsg){
+  // kiểm tra trước trên máy (cùng quy tắc với máy chủ)
+  const probe = {dm: {xa: S.dm.xa}, data: clone(S.data)};
+  const pre = Core.apply(probe, ops, S.role, S.xa, "");
+  if (!pre.ok) return {ok: false, errors: pre.errors};
+  setSync("Đang lưu…");
+  try {
+    const j = await apiPost({action: "save", ops});
+    if (!j.ok){ setSync("Chưa lưu"); return j; }
+    setState(j.state); DIRTY = false; toast(okMsg || "Đã lưu");
+    return j;
+  } catch (e){ setSync("Chưa lưu!"); return {ok: false, error: "Không kết nối được máy chủ (" + e.message + "). Dữ liệu trên màn hình chưa mất, kiểm tra mạng rồi bấm Lưu lại."}; }
+}
+
+/* ---------------- đăng nhập ---------------- */
+async function start(){
+  const q = new URLSearchParams(location.search);
+  KEY = (window.__Q__ && window.__Q__.k) || q.get("k") || LS.getItem(LS_KEY) || "";
+  if (q.get("k")){ q.delete("k"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+  if (!API && !DEMO){ $("#main").innerHTML = `<div class="card login"><h2>Chưa cấu hình máy chủ</h2><p>Điền địa chỉ Web app của Google Apps Script vào file <b>config.js</b> trên GitHub.</p></div>`; return; }
+  if (!KEY) return vLogin();
+  try {
+    const j = await apiGet(KEY);
+    if (!j.ok){ LS.removeItem(LS_KEY); return vLogin(j.error); }
+    LS.setItem(LS_KEY, KEY);
+    setState(j.state);
+    $("#outBtn").style.display = "";
+    render();
+  } catch (e){ vLogin("Không kết nối được máy chủ: " + e.message); }
+}
+function vLogin(err){
+  $("#nav").style.display = "none";
+  $("#main").innerHTML = DEMO ? `<div class="card login" style="max-width:720px"><h2>Chọn vai trò để dùng thử</h2>
+    <p>Bản thật: mỗi xã, phường mở bằng đường link riêng và chỉ thấy dữ liệu của mình; Sở Nội vụ xem toàn bộ 83 xã, phường.</p>
+    <div class="bar"><button class="btn p" data-k="demo-so">Sở Nội vụ (xem 83 xã, phường)</button></div>
+    <p class="mut">Hoặc vào với vai trò một xã, phường:</p>
+    <div class="bar">${window.__DEMO_SEED__.xa.map(x => `<button class="btn" data-k="demo-${x.ma}">${esc(x.ten)}</button>`).join("")}</div></div>`
+  : `<div class="card login"><h2>Đăng nhập</h2>
+    <p class="mut">Mở bằng đường link Sở Nội vụ gửi cho xã, phường; hoặc nhập mã truy cập.</p>
+    ${err ? `<div class="errbox">${esc(err)}</div>` : ""}
+    <input id="kIn" placeholder="Mã truy cập" autocomplete="off"><div style="height:10px"></div>
+    <button class="btn p" id="kBtn">Vào hệ thống</button></div>`;
+  const go = k => { LS.setItem(LS_KEY, k); location.hash = ""; start(); };
+  if ($("#kBtn")){ $("#kBtn").onclick = () => go($("#kIn").value.trim());
+    $("#kIn").onkeydown = e => { if (e.key === "Enter") go($("#kIn").value.trim()); }; }
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => go(b.dataset.k));
+}
+$("#outBtn").onclick = async () => { if (DIRTY && !(await ask("Có thay đổi chưa lưu. Vẫn thoát?"))) return; LS.removeItem(LS_KEY); KEY = ""; S = null; DIRTY = false; location.hash = ""; $("#outBtn").style.display = "none"; vLogin(); };
+
+/* ---------------- tình trạng thôn, xã ---------------- */
+function thonStatus(t){
+  const pl3 = IX.pl3[t.id], n1 = R.CD1.filter(c => IX.pl1[t.id + "|" + c.ma]).length, n2 = (IX.pl2[t.id] || []).length;
+  const tt = IX.pl1[t.id + "|TT"], ratio = R.tyLe(tt, t);
+  const tags = [];
+  let cls = "";
+  if (pl3){ tags.push(["t-warn", pl3.tinhTrang]); cls = "s-pl3"; }
+  if (n1 === 3){ tags.push(["t-ok", "Đủ 3 chức danh"]); cls = cls || "s-full"; }
+  else if (n1 > 0){ tags.push(["t-warn", `PL I: ${n1}/3`]); cls = cls || "s-part"; }
+  else if (!pl3) tags.push(["t-mis", "Chưa nhập"]);
+  if (n2) tags.push(["t-mis", `PL II: ${n2} người`]);
+  if (t.soHo === null && (n1 || pl3)) tags.push(["t-bad", "Thiếu quy mô hộ"]);
+  if (ratio !== null && ratio <= 0.5) tags.push(["t-bad", "Tán thành " + fmtP(ratio)]);
+  return {n1, n2, pl3, cls, tags, done: n1 === 3 || !!pl3};
+}
+function xaStats(ma){
+  const thons = IX.thonXa[ma] || [], st = thons.map(thonStatus), tr = IX.truongXa[ma] || [];
+  const trDone = tr.filter(daRS).length;
+  const ups = [...thons, ...tr, ...S.data.pl1.filter(r => r.xa === ma), ...S.data.pl2.filter(r => r.xa === ma), ...S.data.pl3.filter(r => r.xa === ma)].map(r => r.capNhat || "").filter(Boolean).sort();
+  return {thon: thons.length, du: st.filter(s => s.n1 === 3).length, coTT: thons.filter(t => IX.pl1[t.id + "|TT"]).length, pl3: st.filter(s => s.pl3).length,
+    xong: st.filter(s => s.done).length, n2: st.reduce((a, s) => a + s.n2, 0), tr: tr.length, trDone, tt: IX.tt[ma], last: ups[ups.length - 1]};
+}
+const daRS = r => r.daRS === true;
+const tagsHtml = tags => tags.map(([c, t]) => `<span class="tag ${c}">${esc(t)}</span>`).join("");
+const prog = (a, b) => `<div class="prog" title="${a}/${b}"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></div>`;
+
+/* ---------------- điều hướng ---------------- */
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (S.role === "xa" && (h[0] !== "xa" || h[1] !== S.xa)) return {xa: S.xa, tab: "thon"};
+  if (h[0] === "xa" && IX.xa[h[1]]) return {xa: h[1], tab: h[2] || "thon", id: h[3]};
+  return {admin: ["tiendo", "tonghop", "truong", "links"].includes(h[0]) ? h[0] : "tiendo"};
+}
+window.addEventListener("hashchange", () => { if (S) render(); });
+window.addEventListener("beforeunload", e => { if (DIRTY){ e.preventDefault(); e.returnValue = ""; } });
+let LASTHASH = "", LEAVE = false;
+function render(){
+  if (LEAVE){ LEAVE = false; DIRTY = false; }
+  if (DIRTY && location.hash !== LASTHASH){
+    const target = location.hash;
+    history.replaceState(null, "", LASTHASH || "#");
+    ask("Có thay đổi chưa lưu. Rời trang này?", "Rời trang").then(ok => { if (ok){ DIRTY = false; LEAVE = true; location.hash = target; } });
+    return;
+  }
+  LASTHASH = location.hash; ERR = null;
+  const r = route(), nav = $("#nav"), m = $("#main");
+  const xaTen = r.xa ? IX.xa[r.xa].ten : "";
+  $("#ttl").innerHTML = `CSDL thôn, tổ dân phố và trường học<small>${r.xa ? esc(xaTen) : "83 xã, phường"} · ${S.role === "admin" ? "tài khoản Sở Nội vụ" : "tài khoản xã, phường"}</small>`;
+  let tabs;
+  if (r.xa) tabs = [[`xa/${r.xa}/thon`, "Bầu thôn, TDP"], [`xa/${r.xa}/truong`, "Trường học"], [`xa/${r.xa}/xuat`, "Hoàn thành & xuất phụ lục"]];
+  else tabs = [["tiendo", "Tiến độ"], ["tonghop", "Tổng hợp bầu thôn"], ["truong", "Trường học"], ["links", "Link các xã & Google Sheet"]];
+  const cur = r.xa ? `xa/${r.xa}/${r.tab === "thonedit" ? "thon" : r.tab}` : r.admin;
+  nav.style.display = "";
+  nav.innerHTML = (S.role === "admin" && r.xa ? `<a href="#tiendo">← Sở Nội vụ</a>` : "") + tabs.map(([h, l]) => `<a href="#${h}" class="${h === cur ? "on" : ""}">${l}</a>`).join("");
+  m.onclick = null;
+  if (r.xa){
+    if (r.tab === "thonedit") vThonEdit(r.xa, r.id);
+    else if (r.tab === "truong") vTruong(r.xa);
+    else if (r.tab === "xuat") vXuat(r.xa);
+    else vThonList(r.xa);
+  }
+  else ({tiendo: vTienDo, tonghop: vTongHop, truong: vTruongTH, links: vLinks})[r.admin]();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- XÃ: bản đồ và danh sách thôn ---------------- */
+let QTHON = "", VIEW = "map", SELTHON = {}, PLACING = null;
+const MAPS = window.__MAPS__ || (window.__APP_URL__ ? window.__APP_URL__.replace(/[^/]*$/, "") + "maps/" : "maps/");
+const shortName = t => t.replace(/^(Tổ dân phố|Thôn)\s+/i, "");
+const age = n => n ? R.NAM_CHOT - n : null;
+function vThonList(xa){
+  const st = xaStats(xa), thons = IX.thonXa[xa] || [];
+  const unplaced = thons.filter(t => t.mapX === null || t.mapX === undefined);
+  $("#main").innerHTML = `
+  <div class="kpis">
+    <div class="kpi"><b>${st.thon}</b>thôn, tổ dân phố</div>
+    <div class="kpi"><b>${st.du}</b>đủ 3 chức danh (PL I)</div>
+    <div class="kpi"><b>${st.pl3}</b>chưa bầu, lâm thời (PL III)</div>
+    <div class="kpi"><b>${st.n2}</b>người ở PL II</div>
+    <div class="kpi ${st.thon - st.xong ? "w" : ""}"><b>${st.thon - st.xong}</b>thôn chưa nhập xong</div>
+  </div>
+  <div class="bar"><div class="seg"><a data-v="map" class="${VIEW === "map" ? "on" : ""}">🗺 Bản đồ</a><a data-v="list" class="${VIEW === "list" ? "on" : ""}">☰ Danh sách</a></div>
+    <span style="flex:1"></span><a class="btn" href="#xa/${xa}/thonedit/new">+ Thêm thôn, TDP</a></div>
+  ${VIEW === "map" ? `<div class="mapwrap">
+    <div class="map" id="map"><div class="mapin" id="mapin"><img id="mapimg" alt="Bản đồ ${esc(IX.xa[xa].ten)}"></div>
+      <div class="mapctl"><button data-z="1.4" title="Phóng to">+</button><button data-z="0.7" title="Thu nhỏ">−</button><button data-z="0" title="Vừa khung">⤢</button></div>
+      <div class="legend"><span><i style="background:var(--st-full)"></i>Đủ 3 chức danh</span><span><i style="background:var(--st-part)"></i>Còn thiếu</span><span><i style="background:var(--st-pl3)"></i>Chưa bầu, lâm thời</span><span><i style="background:var(--st-none)"></i>Chưa nhập</span></div>
+      <div class="mapmsg" id="mapmsg"></div></div>
+    <div class="panel" id="panel"></div></div>` : `<div class="card"><h2>Danh sách thôn, tổ dân phố</h2>
+    <div class="bar"><input id="q" placeholder="Tìm thôn, tổ dân phố…" value="${esc(QTHON)}" style="max-width:320px"></div>
+    <div class="list" id="tl"></div></div>`}`;
+  document.querySelectorAll("[data-v]").forEach(a => a.onclick = () => { VIEW = a.dataset.v; PLACING = null; vThonList(xa); });
+  if (VIEW === "list"){
+    const draw = () => {
+      const q = QTHON.toLowerCase();
+      $("#tl").innerHTML = thons.filter(t => !q || t.ten.toLowerCase().includes(q)).map(t => {
+        const s = thonStatus(t);
+        return `<a class="row ${s.cls}" href="#xa/${xa}/thonedit/${encodeURIComponent(t.id)}"><span class="nm">${t.stt ?? ""}. ${esc(t.ten)}</span>
+          <span class="mut">${t.soHo !== null ? fmtN(t.soHo) + " hộ" : ""}</span><span>${tagsHtml(s.tags)}</span></a>`;
+      }).join("") || `<p class="mut">Không có thôn, tổ dân phố phù hợp.</p>`;
+    };
+    $("#q").oninput = e => { QTHON = e.target.value; draw(); };
+    draw(); return;
+  }
+  initMap(xa, thons, unplaced);
+}
+
+function initMap(xa, thons, unplaced){
+  const map = $("#map"), inn = $("#mapin"), img = $("#mapimg");
+  let z = 1, tx = 0, ty = 0, fitZ = 1, iw = 0, ih = 0;
+  const apply = () => {
+    inn.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+    inn.classList.toggle("compact", z * iw / Math.sqrt(Math.max(1, thons.filter(t => t.mapX != null).length)) < 110);
+    inn.querySelectorAll(".pin").forEach(p => p.style.transform = `translate(-50%,-50%) scale(${1 / z})`);
+  };
+  const clampPan = () => {
+    const W = map.clientWidth, H = map.clientHeight, w = iw * z, h = ih * z;
+    tx = w < W ? (W - w) / 2 : Math.min(60, Math.max(W - w - 60, tx));
+    ty = h < H ? (H - h) / 2 : Math.min(60, Math.max(H - h - 60, ty));
+  };
+  const zoomAt = (f, cx, cy) => {
+    const nz = Math.min(Math.max(z * f, fitZ * 0.9), Math.max(1.6, fitZ * 2));
+    tx = cx - (cx - tx) * nz / z; ty = cy - (cy - ty) * nz / z; z = nz; clampPan(); apply();
+  };
+  const fit = () => { fitZ = Math.min(map.clientWidth / iw, map.clientHeight / ih); z = fitZ; tx = 0; ty = 0; clampPan(); apply(); };
+  const focus = t => { if (t.mapX == null) return; const nz = Math.max(z, Math.min(fitZ * 2.5, 1.2)); z = nz;
+    tx = map.clientWidth / 2 - t.mapX / 100 * iw * z; ty = map.clientHeight / 2 - t.mapY / 100 * ih * z; clampPan(); apply(); };
+  const drawPins = () => {
+    inn.querySelectorAll(".pin").forEach(p => p.remove());
+    thons.forEach(t => {
+      if (t.mapX == null) return;
+      const s = thonStatus(t), p = document.createElement("div");
+      p.className = `pin ${s.cls || ""} ${SELTHON[xa] === t.id ? "sel" : ""}`;
+      p.style.left = t.mapX + "%"; p.style.top = t.mapY + "%";
+      p.textContent = shortName(t.ten); p.dataset.id = t.id; p.title = t.ten;
+      inn.appendChild(p);
+    });
+    apply();
+  };
+  const select = id => { SELTHON[xa] = id; drawPins(); panel(xa, thons, unplaced, {focus, startPlace}); };
+  const msg = t => { const m = $("#mapmsg"); m.textContent = t || ""; m.style.display = t ? "block" : "none"; };
+  function startPlace(t){ PLACING = t.id; map.classList.add("place"); map.scrollIntoView({block: "center"}); msg("Bấm vào vị trí của " + t.ten + " trên bản đồ (Esc để hủy)"); }
+  const stopPlace = () => { PLACING = null; map.classList.remove("place"); msg(""); };
+  document.onkeydown = e => { if (e.key === "Escape" && PLACING) stopPlace(); };
+
+  // kéo, phóng to, chạm hai ngón
+  const pts = new Map(); let moved = false, start = null, pinch = null;
+  map.onpointerdown = e => { if (e.target.closest(".mapctl,.legend")) return; map.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); moved = false; start = {x: e.clientX, y: e.clientY, tx, ty};
+    if (pts.size === 2){ const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y), z}; } };
+  map.onpointermove = e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    const r = map.getBoundingClientRect();
+    if (pts.size === 2 && pinch){ const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); zoomAt(pinch.z * d / pinch.d / z, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); moved = true; return; }
+    if (pts.size === 1 && start){ const dx = e.clientX - start.x, dy = e.clientY - start.y; if (Math.abs(dx) + Math.abs(dy) > 5){ moved = true; map.classList.add("drag"); } if (moved){ tx = start.tx + dx; ty = start.ty + dy; clampPan(); apply(); } }
+  };
+  map.onpointerup = map.onpointercancel = async e => {
+    pts.delete(e.pointerId); if (pts.size < 2) pinch = null; map.classList.remove("drag");
+    if (moved || e.type === "pointercancel") return;
+    const r = map.getBoundingClientRect(), x = (e.clientX - r.left - tx) / z / iw * 100, y = (e.clientY - r.top - ty) / z / ih * 100;
+    if (PLACING){
+      if (x < 0 || x > 100 || y < 0 || y > 100) return;
+      const t = IX.thon[PLACING]; stopPlace();
+      const j = await save([{coll: "thon", type: "put", rec: Object.assign({}, t, {mapX: x, mapY: y})}], "Đã gắn vị trí " + t.ten);
+      if (j.ok){ SELTHON[xa] = t.id; vThonList(xa); } else toast((j.error || (j.errors || []).map(e => e.errs.map(x => x.msg).join("; ")).join("; ")), 1);
+      return;
+    }
+    const el = document.elementFromPoint(e.clientX, e.clientY), pin = el && el.closest(".pin");
+    if (pin) select(pin.dataset.id);
+  };
+  map.onwheel = e => { e.preventDefault(); const r = map.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); };
+  map.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { const f = +b.dataset.z; if (!f) fit(); else zoomAt(f, map.clientWidth / 2, map.clientHeight / 2); });
+  window.onresize = () => { if (iw && document.body.contains(map)){ fit(); } };
+
+  img.onload = () => { iw = img.naturalWidth; ih = img.naturalHeight; inn.style.width = iw + "px"; inn.style.height = ih + "px"; fit(); drawPins(); const t = IX.thon[SELTHON[xa]]; if (t) focus(t); };
+  img.onerror = () => { map.innerHTML = `<div style="padding:40px;text-align:center" class="mut">Không tải được bản đồ (${esc(MAPS + xa + ".jpg")}).<br>Bản đồ chỉ hiện khi mở bằng đường link trang chính (GitHub Pages). Bấm “☰ Danh sách” để nhập liệu.</div>`; };
+  img.src = MAPS + xa + ".jpg";
+  panel(xa, thons, unplaced, {focus, startPlace});
+}
+
+function personCard(cd, p, t){
+  if (!p) return `<div class="person empty"><div class="cd">${esc(cd)}</div>Chưa nhập</div>`;
+  const a = age(p.namSinh), r = R.tyLe(p, t);
+  return `<div class="person"><div class="cd">${esc(cd)}</div><div class="nm">${esc(p.hoTen)}</div>
+    <div class="mut">${p.namSinh || ""}${a ? ` (${a} tuổi)` : ""} · ${esc(p.gioiTinh)}${p.dangVien ? ` · <span class="tag t-bad">Đảng viên</span>` : ""}${p.taiCu ? ` · ${esc(p.taiCu)}` : ""}</div>
+    ${p.trinhDo || p.ngheNghiep ? `<div class="mut">${esc([p.trinhDo, p.ngheNghiep].filter(Boolean).join(" · "))}</div>` : ""}
+    ${p.kiemNhiem ? `<div class="mut">Kiêm: ${esc(p.kiemNhiem)}</div>` : ""}
+    ${p.sdt ? `<div>📞 <a href="tel:${esc(p.sdt)}">${esc(p.sdt)}</a></div>` : ""}
+    ${p.hinhThuc || r !== null ? `<div class="mut">${esc(p.hinhThuc || "")}${r !== null ? ` · tán thành <b style="color:${r <= 0.5 ? "#B91C1C" : "#166534"}">${fmtP(r)}</b>` : ""}</div>` : ""}</div>`;
+}
+function panel(xa, thons, unplaced, api){
+  const el = $("#panel"); if (!el) return;
+  const t = IX.thon[SELTHON[xa]];
+  if (!t || t.xa !== xa){
+    el.innerHTML = `<div class="ph"><h3>${esc(IX.xa[xa].ten)}</h3><div class="mut">${thons.length} thôn, tổ dân phố</div></div>
+    <div class="pb"><p>Bấm vào tên thôn, tổ dân phố trên bản đồ để xem thông tin. Kéo để di chuyển, cuộn chuột hoặc chụm hai ngón để phóng to; khi thu nhỏ, tên thôn hiện thành chấm màu.</p>
+    <input id="qm" placeholder="Tìm và chọn thôn, TDP…" list="dl-thon"><datalist id="dl-thon">${thons.map(x => `<option value="${esc(x.ten)}">`).join("")}</datalist>
+    ${unplaced.length ? `<div class="sec">Chưa có vị trí trên bản đồ (${unplaced.length})</div><p class="mut">Chọn “Gắn” rồi bấm vào đúng chỗ trên bản đồ.</p>
+      ${unplaced.map(x => `<div class="pl2row"><span>${esc(x.ten)}</span><span><button class="btn s" data-sel="${esc(x.id)}">Xem</button> <button class="btn s g" data-place="${esc(x.id)}">Gắn</button></span></div>`).join("")}` : ""}</div>`;
+  } else {
+    const s = thonStatus(t), p3 = IX.pl3[t.id], p2 = IX.pl2[t.id] || [];
+    el.innerHTML = `<div class="ph"><div class="mut">${esc(IX.xa[xa].ten)}</div><h3>${esc(t.ten)}</h3>
+      <div class="mut">${t.soHo !== null ? fmtN(t.soHo) + " hộ" : ""}</div></div>
+    <div class="pb"><div>${tagsHtml(s.tags.map(([c, x]) => [c === "t-warn" && p3 && x === p3.tinhTrang ? "t-pl3" : c, x]))}</div>
+      ${p3 ? `<div class="sec">Phụ lục III</div><div class="warnbox"><b>${esc(p3.tinhTrang)}</b>${p3.nguyenNhan ? "<br>" + esc(p3.nguyenNhan) : ""}${p3.lamThoi ? "<br>Lâm thời: " + esc(p3.lamThoi) : ""}${p3.duKien ? "<br>Dự kiến: " + esc(p3.duKien) : ""}</div>` : ""}
+      <div class="sec">Phụ lục I</div>${R.CD1.map(c => personCard(c.ten, IX.pl1[t.id + "|" + c.ma], t)).join("")}
+      <div class="sec">Phụ lục II (${p2.length} người)</div>
+      ${p2.length ? p2.map(p => `<div class="pl2row"><span><b>${esc(p.chucDanh)}</b><br>${esc(p.hoTen)}${p.namSinh ? " (" + p.namSinh + ")" : ""}</span><span>${p.sdt ? `<a href="tel:${esc(p.sdt)}">${esc(p.sdt)}</a>` : ""}</span></div>`).join("") : `<p class="mut">Chưa có.</p>`}
+      <div class="bar" style="margin-top:14px"><a class="btn p" href="#xa/${xa}/thonedit/${encodeURIComponent(t.id)}">✎ Nhập / sửa thông tin</a>
+        <button class="btn g" data-place="${esc(t.id)}">${t.mapX == null ? "Gắn vị trí" : "Dời vị trí"}</button><button class="btn" id="pback">Đóng</button></div></div>`;
+    $("#pback").onclick = () => { SELTHON[xa] = null; vThonList(xa); };
+  }
+  el.querySelectorAll("[data-place]").forEach(b => b.onclick = () => api.startPlace(IX.thon[b.dataset.place]));
+  el.querySelectorAll("[data-sel]").forEach(b => b.onclick = () => { SELTHON[xa] = b.dataset.sel; panel(xa, thons, unplaced, api); });
+  const qm = $("#qm"); if (qm) qm.onchange = () => { const x = thons.find(y => y.ten === qm.value); if (x){ SELTHON[xa] = x.id; vThonList(xa); } };
+  if (t && t.mapX != null && api.focus && el.dataset.last !== t.id){ el.dataset.last = t.id; }
+}
+
+/* ---------------- XÃ: nhập một thôn ---------------- */
+const PF = [ // trường thông tin một người
+  ["hoTen", "Họ và tên *", "text", "w2"], ["namSinh", "Năm sinh *", "int"], ["gioiTinh", "Giới tính *", "sel", "", ["", ...R.GIOI]],
+  ["dangVien", "Đảng viên", "chk"], ["trinhDo", "Trình độ học vấn, chuyên môn", "text", "", null, "dl-td"], ["ngheNghiep", "Nghề nghiệp hiện nay", "text"],
+  ["kiemNhiem", "Chức danh kiêm nhiệm", "text"], ["sdt", "Số điện thoại", "tel"], ["ghiChu", "Ghi chú", "text"]];
+function fld(b, [k, l, t, cls, opts, list], v, extra = ""){
+  const a = `data-b="${esc(b)}" data-f="${k}"`;
+  let inp;
+  if (t === "sel") inp = `<select ${a}>${opts.map(o => `<option ${String(o) === String(v ?? "") ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  else if (t === "chk") return `<div class="${cls || ""}"><label class="f">&nbsp;</label><label><input type="checkbox" ${a} ${v ? "checked" : ""}>${esc(l)}</label></div>`;
+  else if (t === "area") inp = `<textarea ${a} rows="2">${esc(v)}</textarea>`;
+  else inp = `<input ${a} value="${esc(v ?? "")}" ${t === "int" ? 'inputmode="numeric"' : t === "tel" ? 'type="tel" inputmode="tel"' : ""} ${list ? `list="${list}"` : ""}>`;
+  return `<div class="${cls || ""}"><label class="f">${esc(l)}</label>${inp}${extra}</div>`;
+}
+function collect(b){
+  const o = {};
+  document.querySelectorAll(`[data-b="${CSS.escape(b)}"]`).forEach(el => { o[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value; });
+  return o;
+}
+const hasPerson = o => ["hoTen", "namSinh", "gioiTinh", "trinhDo", "ngheNghiep", "kiemNhiem", "sdt", "ghiChu", "soTanThanh", "hinhThuc", "taiCu"].some(k => !R.blank(o[k])) || o.dangVien === true;
+
+function vThonEdit(xa, id){
+  const isNew = id === "new";
+  const t = isNew ? {id: xa.slice(3).toLowerCase() + "-t" + uid(), xa, ten: "", stt: (IX.thonXa[xa] || []).reduce((m, x) => Math.max(m, x.stt || 0), 0) + 1, soHo: null, soDaiDien: null} : IX.thon[id];
+  if (!t || t.xa !== xa){ $("#main").innerHTML = `<div class="card">Không tìm thấy thôn, tổ dân phố. <a href="#xa/${xa}/thon">Quay lại</a></div>`; return; }
+  const p3 = IX.pl3[t.id] || {};
+  let rows2 = clone(IX.pl2[t.id] || []);
+  const pl1Blk = c => {
+    const r = IX.pl1[t.id + "|" + c.ma] || {};
+    const b = "pl1-" + c.ma;
+    return `<div class="blk" id="blk-${b}"><h4>${esc(c.ten)}<span class="sp"></span>
+      ${c.ma !== "BT" ? `<button class="btn s" data-copy="${c.ma}" type="button">Người này kiêm Bí thư (chép thông tin)</button>` : ""}
+      <button class="btn s d" data-clear="${b}" type="button">Xóa trắng</button></h4>
+      <div class="grid">${PF.map(f => fld(b, f, r[f[0]])).join("")}
+      ${fld(b, ["taiCu", "Tái cử / Mới", "sel", "", ["", ...R.TAI_CU]], r.taiCu)}
+      ${c.ma === "TT" ? fld(b, ["hinhThuc", "Hình thức bầu", "sel", "", ["", ...R.HINH_THUC]], r.hinhThuc) + fld(b, ["soTanThanh", "Số đại diện hộ tán thành", "int"], r.soTanThanh)
+        + `<div><label class="f">Tỷ lệ tán thành (tự tính)</label><div class="ratio" id="ratio">–</div></div>` : ""}</div></div>`;
+  };
+  const pl2Blk = (r, i) => `<div class="blk" id="blk-pl2-${esc(r.id)}"><h4>${i + 1}. <span class="sp"></span><button class="btn s d" data-del2="${esc(r.id)}" type="button">Bỏ dòng này</button></h4>
+    <div class="grid">${fld("pl2-" + r.id, ["chucDanh", "Chức danh * (chọn hoặc gõ)", "text", "w2", null, "dl-cd2"], r.chucDanh)}${PF.map(f => fld("pl2-" + r.id, f, r[f[0]])).join("")}</div></div>`;
+  const draw2 = () => {
+    // giữ lại nội dung đang gõ trước khi vẽ lại
+    rows2 = rows2.map(r => document.querySelector(`[data-b="pl2-${CSS.escape(r.id)}"]`) ? Object.assign(r, collect("pl2-" + r.id)) : r);
+    $("#pl2").innerHTML = rows2.map(pl2Blk).join("") || `<p class="mut">Chưa có người nào. Bấm “Thêm đủ chức danh theo mẫu” hoặc “+ Thêm người”.</p>`;
+    bindMarks();
+  };
+  $("#main").innerHTML = `
+  <p><a class="back" href="#xa/${xa}/thon">← Danh sách thôn, tổ dân phố</a></p>
+  <div id="err"></div>
+  <div class="card"><h2>${isNew ? "Thêm thôn, tổ dân phố" : esc(t.ten)}</h2>
+    <div class="grid">
+      ${fld("thon", ["ten", "Tên thôn, tổ dân phố *", "text", "w2"], t.ten)}
+      ${fld("thon", ["stt", "Số thứ tự", "int"], t.stt)}
+      ${fld("thon", ["soHo", "Quy mô hộ gia đình (dùng tính tỷ lệ tán thành)", "int"], t.soHo)}
+    </div></div>
+  <div class="card"><h2>Phụ lục I – Bí thư, Trưởng ban CTMT, Trưởng thôn/Tổ trưởng</h2>
+    <p class="mut">Chức danh nào chưa có người thì để trống. Nếu thôn chưa bầu được hoặc có người lâm thời, khai ở Phụ lục III cuối trang.</p>
+    ${R.CD1.map(pl1Blk).join("")}</div>
+  <div class="card"><h2>Phụ lục II – Phó trưởng thôn, Tổ phó và người tham gia hoạt động</h2>
+    <div class="bar"><button class="btn" id="add8" type="button">Thêm đủ chức danh theo mẫu</button><button class="btn" id="add1" type="button">+ Thêm người</button></div>
+    <div id="pl2"></div></div>
+  <div class="card"><h2>Phụ lục III – Chưa bầu được, lâm thời, điều chỉnh nhiệm kỳ</h2>
+    <div class="grid">
+      ${fld("pl3", ["tinhTrang", "Tình trạng (để trống nếu đã bầu bình thường)", "sel", "w2", ["", ...R.TINH_TRANG]], p3.tinhTrang)}
+      ${fld("pl3", ["nguyenNhan", "Nguyên nhân", "area", "w2"], p3.nguyenNhan)}
+      ${fld("pl3", ["lamThoi", "Người được chỉ định lâm thời", "text"], p3.lamThoi)}
+      ${fld("pl3", ["duKien", "Dự kiến thời gian bầu / bầu lại", "text"], p3.duKien)}
+      ${fld("pl3", ["deXuat", "Đề xuất, kiến nghị", "area", "w2"], p3.deXuat)}
+    </div>
+    <p class="mut">Điều chỉnh nhiệm kỳ: ghi “rút ngắn” hoặc “kéo dài” kèm số tháng; trên 06 tháng nêu căn cứ, lý do và đề xuất. Thời gian lâm thời không quá 06 tháng kể từ ngày có quyết định chỉ định.</p></div>
+  ${!isNew && S.role ? `<div class="card"><button class="btn d" id="delThon" type="button">Xóa thôn, tổ dân phố này (kèm dữ liệu PL I–III)</button></div>` : ""}
+  <div class="savebar"><a class="btn" href="#xa/${xa}/thon">Quay lại</a><span class="sp"></span><span class="mut" id="dirty"></span><button class="btn p" id="saveBtn">Lưu thôn, tổ dân phố</button></div>`;
+  draw2();
+  const ratio = () => {
+    const el = $("#ratio"); if (!el) return;
+    const tong = R.toInt(document.querySelector('[data-b="thon"][data-f="soHo"]').value), tt = R.toInt(document.querySelector('[data-b="pl1-TT"][data-f="soTanThanh"]').value);
+    const r = tong > 0 && tt !== null && !isNaN(tt) ? tt / tong : null;
+    el.textContent = r === null ? "–" : fmtP(r) + (r <= 0.5 ? " – chưa đạt (phải trên 50%)" : "");
+    el.style.color = r !== null && r <= 0.5 ? "var(--red)" : "";
+  };
+  function bindMarks(){
+    document.querySelectorAll("#main [data-b]").forEach(el => el.oninput = el.onchange = () => { DIRTY = true; $("#dirty").textContent = "Có thay đổi chưa lưu"; el.classList.remove("bad"); ratio(); });
+    document.querySelectorAll("[data-del2]").forEach(b => b.onclick = () => { draw2(); rows2 = rows2.filter(r => r.id !== b.dataset.del2); DIRTY = true; draw2(); });
+  }
+  ratio();
+  document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { document.querySelectorAll(`[data-b="${b.dataset.clear}"]`).forEach(el => { if (el.type === "checkbox") el.checked = false; else el.value = ""; }); DIRTY = true; ratio(); });
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+    const src = collect("pl1-BT");
+    if (R.blank(src.hoTen)){ say("Chưa nhập thông tin Bí thư chi bộ."); return; }
+    ["hoTen", "namSinh", "gioiTinh", "trinhDo", "ngheNghiep", "sdt"].forEach(k => { document.querySelector(`[data-b="pl1-${b.dataset.copy}"][data-f="${k}"]`).value = src[k]; });
+    document.querySelector(`[data-b="pl1-${b.dataset.copy}"][data-f="dangVien"]`).checked = src.dangVien;
+    const kn = document.querySelector(`[data-b="pl1-${b.dataset.copy}"][data-f="kiemNhiem"]`);
+    if (!kn.value) kn.value = "Bí thư chi bộ";
+    const bt = document.querySelector(`[data-b="pl1-BT"][data-f="kiemNhiem"]`), ten = CDT[b.dataset.copy];
+    if (!bt.value.includes(ten)) bt.value = bt.value ? bt.value + "; " + ten : ten;
+    DIRTY = true;
+  });
+  $("#add1").onclick = () => { draw2(); rows2.push({id: uid(), thon: t.id, xa, chucDanh: ""}); DIRTY = true; draw2(); };
+  $("#add8").onclick = () => { draw2(); R.CD2.forEach(c => { if (!rows2.some(r => r.chucDanh === c)) rows2.push({id: uid(), thon: t.id, xa, chucDanh: c}); }); draw2(); };
+  if ($("#delThon")) $("#delThon").onclick = async () => {
+    if (!(await ask(`Xóa “${t.ten}” và toàn bộ dữ liệu Phụ lục I, II, III của thôn này? Không hoàn tác được.`, "Xóa"))) return;
+    const j = await save([{coll: "thon", type: "del", rec: {id: t.id, xa}}], "Đã xóa thôn, tổ dân phố");
+    if (j.ok){ DIRTY = false; location.hash = `xa/${xa}/thon`; } else showErr(j, []);
+  };
+  $("#saveBtn").onclick = async () => {
+    const btn = $("#saveBtn"), ops = [], meta = [];
+    const push = (op, blk, lbl) => { ops.push(op); meta.push({blk, lbl}); };
+    const th = Object.assign({}, t, collect("thon"), {id: t.id, xa});
+    push({coll: "thon", type: "put", rec: th}, "thon", "Thông tin thôn");
+    R.CD1.forEach(c => {
+      const b = "pl1-" + c.ma, o = collect(b), id = t.id + "|" + c.ma;
+      if (hasPerson(o)) push({coll: "pl1", type: "put", rec: Object.assign(o, {id, xa, thon: t.id, cd: c.ma})}, b, c.ten);
+      else if (IX.pl1[id]) push({coll: "pl1", type: "del", rec: {id, xa}}, b, c.ten);
+    });
+    draw2();
+    const keep = new Set();
+    rows2.forEach((r, i) => {
+      const o = collect("pl2-" + r.id);
+      if (hasPerson(o)){ keep.add(r.id); push({coll: "pl2", type: "put", rec: Object.assign(o, {id: r.id, xa, thon: t.id, stt: i + 1})}, "pl2-" + r.id, "PL II dòng " + (i + 1) + (o.chucDanh ? " (" + o.chucDanh + ")" : "")); }
+    });
+    (IX.pl2[t.id] || []).forEach(r => { if (!keep.has(r.id)) push({coll: "pl2", type: "del", rec: {id: r.id, xa}}, "", "PL II"); });
+    const o3 = collect("pl3");
+    if (!R.blank(o3.tinhTrang) || !R.blank(o3.nguyenNhan) || !R.blank(o3.lamThoi)) push({coll: "pl3", type: "put", rec: Object.assign(o3, {id: t.id, xa, thon: t.id})}, "pl3", "Phụ lục III");
+    else if (IX.pl3[t.id]) push({coll: "pl3", type: "del", rec: {id: t.id, xa}}, "pl3", "Phụ lục III");
+    btn.disabled = true;
+    const j = await save(ops, "Đã lưu " + (th.ten || "thôn, tổ dân phố"));
+    btn.disabled = false;
+    if (j.ok){ DIRTY = false; LASTHASH = `#xa/${xa}/thonedit/${encodeURIComponent(t.id)}`; if (isNew) location.hash = LASTHASH; else render(); }
+    else showErr(j, meta);
+  };
+}
+function showErr(j, meta){
+  const items = [];
+  if (j.error) items.push(esc(j.error));
+  (j.errors || []).forEach(e => {
+    const m = meta[e.i] || {};
+    e.errs.forEach(x => {
+      items.push(`<b>${esc(m.lbl || e.ten || "")}</b>${m.lbl || e.ten ? " – " : ""}${esc(x.msg)}`);
+      if (m.blk && x.f){ const el = document.querySelector(`[data-b="${CSS.escape(m.blk)}"][data-f="${x.f}"]`); if (el) el.classList.add("bad"); }
+    });
+  });
+  $("#err").innerHTML = `<div class="errbox"><b>Chưa lưu được, vui lòng sửa:</b><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
+  $("#err").scrollIntoView({behavior: "smooth"});
+}
+
+/* ---------------- XÃ: trường học (mẫu kê khai TT 100/2026) ---------------- */
+const LOAI_ORDER = ["MN", "TH", "THCS", "THTHCS"];
+const TT = { // cột theo vai trò, dùng cho tổng hợp
+  lop: {MN: ["G", "H", "I", "J", "K", "L"], TH: ["H", "I", "J"], THCS: ["H", "I"], THTHCS: ["H", "I", "J", "K", "L"]},
+  hs: {TH: "K", THCS: "J", THTHCS: "M"},
+  giao: {MN: "S", TH: "P", THCS: "O", THTHCS: "R"}, comat: {MN: "T", TH: "Q", THCS: "P", THTHCS: "S"}, hd: {MN: "U", TH: "R", THCS: "Q", THTHCS: "T"}
+};
+const kkSum = (rs, cols) => rs.reduce((a, r) => a + cols.reduce((b, c) => b + ((r.kk || {})[c] || 0), 0), 0);
+const colOf = (r, map) => map[r.loai] ? ((r.kk || {})[map[r.loai]] ?? null) : null;
+function truongBlk(r, i){
+  const sc = R.KK[r.loai], b = "tr-" + r.id, g = r.goc || {}, isNew = !r.goc;
+  const tam = new Set(r.daRS ? [] : (r.tam || []));
+  let grp = null, html = "";
+  sc.cols.forEach(([c, l, gName, t, note]) => {
+    if (gName !== grp){ grp = gName; html += `<div class="w2" style="grid-column:1/-1;margin-top:6px"><b class="mut" style="color:var(--red)">${esc(gName || "")}</b></div>`; }
+    const v = (r.kk || {})[c], lab = `(${c}) ${l}`;
+    const changed = !isNew && g[c] !== undefined && String(g[c] ?? "") !== String(v ?? "");
+    const hint = (note ? `<div class="hint">${esc(note)}</div>` : "") + (changed ? `<div class="hint chg">Đầu kỳ: ${esc(g[c] ?? "trống")}</div>` : "")
+      + (tam.has(c) ? `<div class="hint" style="color:#B91C1C;font-weight:600">Số liệu tạm tính – cần kiểm tra</div>` : "");
+    const cls = tam.has(c) ? "tamcell" : "";
+    if (t === "calc") html += `<div><label class="f">${esc(lab)}</label><div class="calc" data-calc="${esc(b)}">${R.tongDiem(r) ?? ""}</div><div class="hint">Tự cộng: 1 trường chính + phân hiệu + điểm lẻ</div></div>`;
+    else if (t === "ck") html += `<div class="${cls}">${fld(b, [c, lab, "sel", "", ["", "C", "K"]], v, hint)}</div>`;
+    else if (t === "sel") html += `<div class="${cls}">${fld(b, [c, lab, "sel", "", ["", ...R.LOAI_HINH]], v, hint)}</div>`;
+    else html += `<div class="${cls}">${fld(b, [c, lab, "int"], v, hint)}</div>`;
+  });
+  return `<div class="blk" id="blk-${esc(b)}"><h4>${i + 1}. ${isNew ? "Trường mới" : esc(r.ten)} <span class="tag t-mis">${esc(R.LOAI_TEN[r.loai])}</span>
+      ${r.daRS ? `<span class="tag t-ok">Đã rà soát</span>` : `<span class="tag t-warn">Chưa rà soát</span>`}<span class="sp"></span>
+      ${isNew ? `<button class="btn s d" data-deltr="${esc(r.id)}" type="button">Xóa trường này</button>` : `<button class="btn s" data-keep="${esc(r.id)}" type="button">Giữ nguyên số liệu đầu kỳ</button>`}</h4>
+    ${r.cu ? `<p class="mut">Đã chép số liệu xã nhập lúc ${fmtT(r.cu.capNhat)} (phân hiệu, điểm trường, số học sinh, số người làm việc) vào mẫu mới.</p>` : ""}
+    <div class="grid">${isNew ? fld(b, ["ten", "Tên trường *", "text", "w2"], r.ten) : ""}${html}
+      ${fld(b, ["ghiChu", "Ghi chú (sáp nhập, giải thể, đổi tên, giải trình số liệu…)", "area", "w2"], r.ghiChu)}
+      ${fld(b, ["daRS", "Đã rà soát, số liệu của trường này chính xác", "chk", "w2"], r.daRS)}</div></div>`;
+}
+function vTruong(xa){
+  let list = clone(IX.truongXa[xa] || []);
+  const st = xaStats(xa);
+  $("#main").innerHTML = `<div id="err"></div>
+  <div class="card"><h2>Rà soát trường học – mẫu kê khai TT 100/2026</h2>
+    <p>Đã rà soát <b>${st.trDone}/${st.tr}</b> trường. Số liệu đang hiện là số liệu tổng hợp ngày 16/10/2026 (Phụ lục III); xã, phường kiểm tra và sửa cho đúng năm học 2026-2027.</p>
+    <p class="mut">Ô viền đỏ nhạt là số liệu tạm tính (file nguồn chưa tách lớp), cần nhập lại. Không có thì ghi 0; cột bán trú ghi C (có) hoặc K (không). Kiểm tra xong từng trường thì đánh dấu “Đã rà soát” rồi bấm Lưu.</p>
+    <div id="trs"></div>
+    <div class="bar"><select id="newLoai" style="max-width:240px">${LOAI_ORDER.map(L => `<option value="${L}">${esc(R.LOAI_TEN[L])}</option>`).join("")}</select><button class="btn" id="addTr" type="button">+ Thêm trường chưa có trong danh sách</button></div></div>
+  <div class="savebar"><span class="sp"></span><span class="mut" id="dirty"></span><button class="btn p" id="saveBtn">Lưu số liệu trường</button></div>`;
+  const read = r => { const el = document.querySelector(`[data-b="tr-${CSS.escape(r.id)}"]`); if (!el) return r;
+    const o = collect("tr-" + r.id), n = clone(r); n.kk = Object.assign({}, n.kk);
+    for (const k in o){ if (k === "ten" || k === "ghiChu" || k === "daRS") n[k] = o[k]; else n.kk[k] = o[k]; }
+    return n; };
+  const keepInputs = () => { list = list.map(read); };
+  const draw = () => {
+    let i = 0;
+    $("#trs").innerHTML = LOAI_ORDER.filter(L => list.some(r => r.loai === L)).map(L => `<h3 style="margin:16px 0 8px">${esc(R.KK[L].title.replace(/^KÊ KHAI VÀ TÍNH ĐỊNH MỨC SỐ LƯỢNG NGƯỜI LÀM VIỆC – /, ""))}</h3>`
+      + list.filter(r => r.loai === L).map(r => truongBlk(r, i++)).join("")).join("") || `<p class="mut">Chưa có trường nào.</p>`;
+    document.querySelectorAll("#trs [data-b]").forEach(el => el.oninput = el.onchange = () => {
+      DIRTY = true; $("#dirty").textContent = "Có thay đổi chưa lưu"; el.classList.remove("bad");
+      const r = list.find(x => "tr-" + x.id === el.dataset.b), c = document.querySelector(`[data-calc="${CSS.escape(el.dataset.b)}"]`);
+      if (r && c){ const n = read(r); n.kk = Object.fromEntries(Object.entries(n.kk).map(([k, v]) => [k, R.toInt(v)])); c.textContent = R.tongDiem(n); }
+    });
+    document.querySelectorAll("[data-keep]").forEach(bt => bt.onclick = () => {
+      const r = list.find(x => x.id === bt.dataset.keep), g = r.goc || {};
+      R.KK[r.loai].cols.forEach(([c, , , t]) => { const el = document.querySelector(`[data-b="tr-${CSS.escape(r.id)}"][data-f="${c}"]`); if (el && t !== "calc") el.value = g[c] ?? ""; });
+      DIRTY = true; toast("Đã điền lại số liệu đầu kỳ, kiểm tra rồi bấm Lưu");
+    });
+    document.querySelectorAll("[data-deltr]").forEach(bt => bt.onclick = async () => { if (!(await ask("Xóa trường này?", "Xóa"))) return; keepInputs(); list = list.filter(x => x.id !== bt.dataset.deltr); DIRTY = true; draw(); });
+  };
+  draw();
+  $("#addTr").onclick = () => { keepInputs(); list.push({id: xa.slice(3).toLowerCase() + "-" + uid(), xa, loai: $("#newLoai").value, ten: "", stt: list.reduce((m, x) => Math.max(m, x.stt || 0), 0) + 1, goc: null, tam: [], kk: {}, daRS: false}); DIRTY = true; draw(); };
+  $("#saveBtn").onclick = async () => {
+    keepInputs();
+    const ops = [], meta = [], old = Object.fromEntries((IX.truongXa[xa] || []).map(r => [r.id, r]));
+    const sig = r => JSON.stringify([r.ten, r.ghiChu || "", !!r.daRS, Object.keys(r.kk || {}).sort().map(k => [k, R.blank(r.kk[k]) ? null : String(r.kk[k])])]);
+    list.forEach((r, i) => { if (!old[r.id] || sig(old[r.id]) !== sig(r)){ ops.push({coll: "truong", type: "put", rec: r}); meta.push({blk: "tr-" + r.id, lbl: r.ten || "Trường mới"}); } });
+    Object.keys(old).forEach(id => { if (!list.some(r => r.id === id)){ ops.push({coll: "truong", type: "del", rec: {id, xa}}); meta.push({lbl: old[id].ten}); } });
+    if (!ops.length){ toast("Không có thay đổi"); return; }
+    $("#saveBtn").disabled = true;
+    const j = await save(ops, "Đã lưu số liệu trường");
+    $("#saveBtn").disabled = false;
+    if (j.ok){ DIRTY = false; render(); } else showErr(j, meta);
+  };
+}
+
+/* ---------------- XÃ: hoàn thành, xuất phụ lục ---------------- */
+function vXuat(xa){
+  const st = xaStats(xa), tt = st.tt || {};
+  const miss = (IX.thonXa[xa] || []).filter(t => !thonStatus(t).done);
+  $("#main").innerHTML = `<div id="err"></div>
+  <div class="card"><h2>Kiểm tra trước khi hoàn thành</h2>
+    <p>Thôn, tổ dân phố đã nhập xong: <b>${st.xong}/${st.thon}</b>; trường đã rà soát: <b>${st.trDone}/${st.tr}</b>.</p>
+    ${miss.length ? `<p class="mut">Chưa nhập xong: ${miss.map(t => `<a href="#xa/${xa}/thonedit/${encodeURIComponent(t.id)}">${esc(t.ten)}</a>`).join(", ")}</p>` : ""}
+  </div>
+  <div class="card"><h2>Người lập biểu, xác nhận hoàn thành</h2>
+    <div class="grid">
+      ${fld("tt", ["nguoiLap", "Người lập biểu", "text"], tt.nguoiLap)}${fld("tt", ["chucVu", "Chức vụ", "text"], tt.chucVu)}
+      ${fld("tt", ["sdt", "Số điện thoại", "tel"], tt.sdt)}${fld("tt", ["ghiChu", "Ghi chú gửi Sở Nội vụ", "text", "w2"], tt.ghiChu)}
+      ${fld("tt", ["hoanThanh", "Xác nhận đã nhập xong, số liệu chính xác", "chk", "w2"], tt.hoanThanh)}
+    </div><div style="margin-top:12px"><button class="btn p" id="saveTT">Lưu</button> ${tt.capNhat ? `<span class="mut">Lưu lúc ${fmtT(tt.capNhat)}</span>` : ""}</div></div>
+  <div class="card"><h2>Xuất phụ lục (Excel)</h2>
+    <p class="mut">Phụ lục I, II, III bầu thôn, TDP và file rà soát trường học theo đúng mẫu kê khai TT 100/2026, để in, ký và gửi kèm công văn.</p>
+    <button class="btn" id="xlsx">Tải phụ lục bầu thôn, TDP (PL I–III)</button> <button class="btn" id="tt100">Tải file rà soát trường học (mẫu TT 100)</button></div>`;
+  $("#saveTT").onclick = async () => {
+    const o = collect("tt");
+    if (o.hoanThanh && miss.length && !(await ask(`Còn ${miss.length} thôn, tổ dân phố chưa nhập xong. Vẫn xác nhận hoàn thành?`))) return;
+    const j = await save([{coll: "ttxa", type: "put", rec: Object.assign(o, {id: xa, xa})}], "Đã lưu");
+    if (j.ok) render(); else showErr(j, [{blk: "tt", lbl: "Người lập biểu"}]);
+  };
+  $("#xlsx").onclick = () => exportXlsx([xa]);
+  $("#tt100").onclick = () => exportTT100([xa]);
+}
+
+/* ---------------- SỞ: tiến độ ---------------- */
+function vTienDo(){
+  const xs = S.dm.xa.map(x => Object.assign({x}, xaStats(x.ma)));
+  const sum = k => xs.reduce((a, s) => a + s[k], 0);
+  $("#main").innerHTML = `
+  <div class="kpis">
+    <div class="kpi"><b>${sum("xong")}/${sum("thon")}</b>thôn, TDP đã nhập xong</div>
+    <div class="kpi"><b>${sum("coTT")}</b>thôn có Trưởng thôn/Tổ trưởng</div>
+    <div class="kpi ${sum("pl3") ? "w" : ""}"><b>${sum("pl3")}</b>thôn chưa bầu, lâm thời</div>
+    <div class="kpi"><b>${sum("trDone")}/${sum("tr")}</b>trường đã rà soát</div>
+    <div class="kpi"><b>${xs.filter(s => s.tt && s.tt.hoanThanh).length}/${xs.length}</b>xã xác nhận hoàn thành</div>
+  </div>
+  <div class="xgrid">${xs.map(s => `<a class="xcard" href="#xa/${s.x.ma}/thon"><div class="th" style="background-image:url('${MAPS}thumb/${s.x.ma}.jpg')"><span>${esc(s.x.ten)}</span></div>
+    <div class="bd"><div class="ln"><span>Thôn, TDP xong</span><b>${s.xong}/${s.thon}</b></div>${prog(s.xong, s.thon)}
+    <div class="ln"><span>Trường rà soát</span><b>${s.trDone}/${s.tr}</b></div>${prog(s.trDone, s.tr)}
+    <div class="ln"><span>${s.pl3 ? `<span class="tag t-pl3">${s.pl3} chưa bầu/lâm thời</span>` : ""}</span>${s.tt && s.tt.hoanThanh ? `<span class="tag t-ok">Đã xác nhận</span>` : `<span class="tag t-mis">Chưa xác nhận</span>`}</div></div></a>`).join("")}</div>
+  <div class="card"><h2>Tiến độ nhập liệu theo xã, phường</h2>
+  <div class="tw"><table><thead><tr><th>Xã, phường</th><th class="n">Thôn, TDP</th><th>Đã nhập xong</th><th class="n">Đủ 3 chức danh</th><th class="n">Chưa bầu, lâm thời</th><th class="n">Người PL II</th><th>Trường đã rà soát</th><th>Xác nhận</th><th>Cập nhật lần cuối</th></tr></thead><tbody>
+  ${xs.map(s => `<tr><td><a href="#xa/${s.x.ma}/thon">${esc(s.x.ten)}</a></td><td class="n">${s.thon}</td>
+    <td>${s.xong}/${s.thon} ${prog(s.xong, s.thon)}</td><td class="n">${s.du}</td><td class="n">${s.pl3 || ""}</td><td class="n">${s.n2 || ""}</td>
+    <td>${s.trDone}/${s.tr} ${prog(s.trDone, s.tr)}</td>
+    <td>${s.tt && s.tt.hoanThanh ? `<span class="tag t-ok">Đã xác nhận</span><div class="mut">${esc(s.tt.nguoiLap)} ${esc(s.tt.sdt)}</div>` : `<span class="tag t-mis">Chưa</span>`}</td>
+    <td class="mut">${fmtT(s.last) || "Chưa nhập"}</td></tr>`).join("")}
+  <tr class="tot"><td>Tổng</td><td class="n">${sum("thon")}</td><td>${sum("xong")}/${sum("thon")}</td><td class="n">${sum("du")}</td><td class="n">${sum("pl3")}</td><td class="n">${sum("n2")}</td><td>${sum("trDone")}/${sum("tr")}</td><td></td><td></td></tr>
+  </tbody></table></div>
+  <div class="bar" style="margin-top:12px"><button class="btn p" id="xlsxAll">Tải Excel tổng hợp 83 xã, phường</button></div></div>`;
+  $("#xlsxAll").onclick = () => exportXlsx(S.dm.xa.map(x => x.ma));
+}
+
+/* ---------------- SỞ: tổng hợp bầu thôn ---------------- */
+function tongHopXa(ma){
+  const tts = S.data.pl1.filter(r => r.xa === ma && r.cd === "TT"), all1 = S.data.pl1.filter(r => r.xa === ma);
+  const age = r => r.namSinh ? R.NAM_CHOT - r.namSinh : null;
+  const ages = tts.map(age).filter(a => a !== null);
+  const sameBT = tts.filter(r => { const b = IX.pl1[r.thon + "|BT"]; return b && b.hoTen.trim().toLowerCase() === r.hoTen.trim().toLowerCase(); }).length;
+  return {n: tts.length, nu: tts.filter(r => r.gioiTinh === "Nữ").length, dv: tts.filter(r => r.dangVien).length,
+    taiCu: tts.filter(r => r.taiCu === "Tái cử").length, moi: tts.filter(r => r.taiCu === "Mới").length,
+    duoi35: tts.filter(r => age(r) !== null && age(r) < 35).length, tuoiTB: ages.length ? ages.reduce((a, b) => a + b, 0) / ages.length : null,
+    kiemBT: sameBT, nguoi1: all1.length, nguoi2: S.data.pl2.filter(r => r.xa === ma).length,
+    nu1: all1.filter(r => r.gioiTinh === "Nữ").length, tre1: all1.filter(r => age(r) !== null && age(r) < 35).length};
+}
+function vTongHop(){
+  const rows = S.dm.xa.map(x => Object.assign({x}, tongHopXa(x.ma)));
+  const sum = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
+  const pc = (a, b) => b ? ` <span class="mut">(${fmtP(a / b)})</span>` : "";
+  const warn = [];
+  S.data.thon.forEach(t => {
+    const tt = IX.pl1[t.id + "|TT"], r = R.tyLe(tt, t);
+    if (r !== null && r <= 0.5) warn.push([t, "Tỷ lệ tán thành " + fmtP(r) + " (phải trên 50%)"]);
+    if (tt && !tt.hinhThuc) warn.push([t, "Chưa ghi hình thức bầu Trưởng thôn/Tổ trưởng"]);
+    if (tt && t.soHo === null) warn.push([t, "Chưa nhập quy mô hộ gia đình (dùng để tính tỷ lệ tán thành)"]);
+  });
+  $("#main").innerHTML = `
+  <div class="card"><h2>Trưởng thôn, Tổ trưởng tổ dân phố</h2><div class="tw"><table><thead><tr><th>Xã, phường</th><th class="n">Số người</th><th class="n">Nữ</th><th class="n">Đảng viên</th><th class="n">Dưới 35 tuổi</th><th class="n">Tuổi bình quân</th><th class="n">Tái cử</th><th class="n">Mới</th><th class="n">Bí thư kiêm Trưởng thôn</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${esc(r.x.ten)}</td><td class="n">${r.n}</td><td class="n">${r.nu}${pc(r.nu, r.n)}</td><td class="n">${r.dv}${pc(r.dv, r.n)}</td><td class="n">${r.duoi35}${pc(r.duoi35, r.n)}</td>
+    <td class="n">${r.tuoiTB === null ? "" : r.tuoiTB.toFixed(1).replace(".", ",")}</td><td class="n">${r.taiCu}</td><td class="n">${r.moi}</td><td class="n">${r.kiemBT}${pc(r.kiemBT, r.n)}</td></tr>`).join("")}
+  <tr class="tot"><td>Tổng</td><td class="n">${sum("n")}</td><td class="n">${sum("nu")}${pc(sum("nu"), sum("n"))}</td><td class="n">${sum("dv")}${pc(sum("dv"), sum("n"))}</td><td class="n">${sum("duoi35")}${pc(sum("duoi35"), sum("n"))}</td><td></td><td class="n">${sum("taiCu")}</td><td class="n">${sum("moi")}</td><td class="n">${sum("kiemBT")}</td></tr>
+  </tbody></table></div>
+  <p class="mut">Tổng số người ở Phụ lục I: ${fmtN(sum("nguoi1"))} (nữ ${fmtN(sum("nu1"))}, dưới 35 tuổi ${fmtN(sum("tre1"))}); Phụ lục II: ${fmtN(sum("nguoi2"))} người. Tuổi tính đến năm ${R.NAM_CHOT}.</p></div>
+  <div class="card"><h2>Thôn, tổ dân phố chưa bầu được, lâm thời (Phụ lục III)</h2>
+  ${S.data.pl3.length ? `<div class="tw"><table><thead><tr><th>Xã, phường</th><th>Thôn, TDP</th><th>Tình trạng</th><th>Nguyên nhân</th><th>Lâm thời</th><th>Dự kiến bầu</th><th>Đề xuất</th></tr></thead><tbody>
+  ${S.data.pl3.map(r => { const t = IX.thon[r.thon] || {}; return `<tr><td>${esc(IX.xa[r.xa].ten)}</td><td><a href="#xa/${r.xa}/thonedit/${encodeURIComponent(r.thon)}">${esc(t.ten)}</a></td><td>${esc(r.tinhTrang)}</td><td>${esc(r.nguyenNhan)}</td><td>${esc(r.lamThoi)}</td><td>${esc(r.duKien)}</td><td>${esc(r.deXuat)}</td></tr>`; }).join("")}
+  </tbody></table></div>` : `<p class="mut">Chưa có.</p>`}</div>
+  <div class="card"><h2>Cần kiểm tra lại (${warn.length})</h2>
+  ${warn.length ? `<div class="tw"><table><thead><tr><th>Xã, phường</th><th>Thôn, TDP</th><th>Vấn đề</th></tr></thead><tbody>
+  ${warn.map(([t, m]) => `<tr><td>${esc(IX.xa[t.xa].ten)}</td><td><a href="#xa/${t.xa}/thonedit/${encodeURIComponent(t.id)}">${esc(t.ten)}</a></td><td>${esc(m)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mut">Không có.</p>`}</div>`;
+}
+
+/* ---------------- SỞ: trường học ---------------- */
+function vTruongTH(){
+  const rows = S.dm.xa.map(x => { const tr = IX.truongXa[x.ma] || [];
+    const sumMap = m => tr.reduce((a, r) => a + (colOf(r, m) || 0), 0);
+    return {x, n: tr.length, done: tr.filter(daRS).length, lop: tr.reduce((a, r) => a + kkSum([r], TT.lop[r.loai] || []), 0),
+      hs: sumMap(TT.hs), giao: sumMap(TT.giao), comat: sumMap(TT.comat), hd: sumMap(TT.hd), tam: tr.filter(r => !r.daRS && (r.tam || []).length).length}; });
+  const tot = k => rows.reduce((a, r) => a + r[k], 0);
+  const odd = [];
+  S.data.truong.forEach(r => {
+    const k = r.kk || {}, lop = kkSum([r], TT.lop[r.loai] || []), hs = colOf(r, TT.hs), giao = colOf(r, TT.giao), cm = colOf(r, TT.comat);
+    if (!r.daRS && (r.tam || []).length) odd.push([r, "Còn số liệu tạm tính (cột " + r.tam.join(", ") + "), chưa xác nhận rà soát"]);
+    if (hs != null && lop > 0 && (hs / lop > 45 || hs / lop < 5)) odd.push([r, `Bình quân ${(hs / lop).toFixed(1).replace(".", ",")} học sinh/lớp`]);
+    if (hs > 0 && lop === 0) odd.push([r, "Có học sinh nhưng số lớp bằng 0"]);
+    if (giao != null && cm != null && cm > giao) odd.push([r, `Viên chức có mặt (${cm}) nhiều hơn số được giao (${giao})`]);
+  });
+  $("#main").innerHTML = `<div class="kpis"><div class="kpi"><b>${tot("done")}/${tot("n")}</b>trường đã rà soát</div><div class="kpi"><b>${fmtN(tot("lop"))}</b>nhóm, lớp</div>
+    <div class="kpi"><b>${fmtN(tot("hs"))}</b>học sinh phổ thông</div><div class="kpi"><b>${fmtN(tot("giao"))}</b>người làm việc được giao</div><div class="kpi"><b>${fmtN(tot("comat"))}</b>viên chức có mặt</div></div>
+  <div class="card"><h2>Rà soát trường học theo mẫu TT 100/2026</h2>
+  <div class="tw"><table><thead><tr><th>Xã, phường</th><th>Đã rà soát</th><th class="n">Nhóm, lớp</th><th class="n">Học sinh (TH, THCS)</th><th class="n">Được giao 2026</th><th class="n">VC có mặt</th><th class="n">HĐ NĐ 111/235</th><th class="n">Còn số tạm tính</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td><a href="#xa/${r.x.ma}/truong">${esc(r.x.ten)}</a></td><td>${r.done}/${r.n} ${prog(r.done, r.n)}</td><td class="n">${fmtN(r.lop)}</td><td class="n">${fmtN(r.hs)}</td><td class="n">${fmtN(r.giao)}</td><td class="n">${fmtN(r.comat)}</td><td class="n">${fmtN(r.hd)}</td><td class="n">${r.tam || ""}</td></tr>`).join("")}
+  <tr class="tot"><td>Tổng</td><td>${tot("done")}/${tot("n")}</td><td class="n">${fmtN(tot("lop"))}</td><td class="n">${fmtN(tot("hs"))}</td><td class="n">${fmtN(tot("giao"))}</td><td class="n">${fmtN(tot("comat"))}</td><td class="n">${fmtN(tot("hd"))}</td><td class="n">${tot("tam")}</td></tr>
+  </tbody></table></div>
+  <div class="bar" style="margin-top:12px"><button class="btn p" id="tt100All">Tải file rà soát trường học (mẫu TT 100) – 83 xã, phường</button></div></div>
+  <div class="card"><h2>Cần kiểm tra lại (${odd.length})</h2>${odd.length ? `<div class="tw"><table><thead><tr><th>Xã, phường</th><th>Trường</th><th>Vấn đề</th></tr></thead><tbody>
+  ${odd.map(([r, m]) => `<tr><td>${esc(IX.xa[r.xa].ten)}</td><td><a href="#xa/${r.xa}/truong">${esc(r.ten)}</a></td><td>${esc(m)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="mut">Không có.</p>`}</div>`;
+  $("#tt100All").onclick = () => exportTT100(S.dm.xa.map(x => x.ma));
+}
+
+/* ---------------- SỞ: link các xã ---------------- */
+function copyText(t, ok){ try { navigator.clipboard.writeText(t).then(() => toast(ok), () => say("Không chép tự động được. Bôi đen đường link để chép.")); } catch (e){ say("Không chép tự động được. Bôi đen đường link để chép."); } }
+function appBase(){ return window.__APP_URL__ || (location.origin + location.pathname); }
+async function vLinks(){
+  $("#main").innerHTML = `<div class="card"><h2>Link nhập liệu của từng xã, phường</h2><p class="mut">Mỗi xã một link riêng, chỉ xem và sửa được dữ liệu của xã mình. Gửi link qua kênh nội bộ; nếu lộ link thì bấm “Đổi mã” và gửi link mới.</p><div id="kl">Đang tải…</div></div>
+  <div class="card"><h2>Google Sheet tổng hợp</h2><p class="mut">Ghi toàn bộ dữ liệu ra một Google Sheet trong thư mục dữ liệu của Sở (để lọc, in, chia sẻ nội bộ). Mỗi lần bấm sẽ cập nhật lại.</p>
+  <button class="btn p" id="sheetBtn">Cập nhật Google Sheet</button> <span id="sheetOut"></span></div>`;
+  $("#sheetBtn").onclick = async () => { $("#sheetBtn").disabled = true; $("#sheetOut").textContent = "Đang ghi…";
+    try { const j = await apiPost({action: "sheet"}); $("#sheetOut").innerHTML = j.ok ? `<a href="${esc(j.url)}" target="_blank">Mở Google Sheet</a>` : esc(j.error); } catch (e){ $("#sheetOut").textContent = e.message; }
+    $("#sheetBtn").disabled = false; };
+  const show = keys => {
+    $("#kl").innerHTML = `<div class="tw"><table><thead><tr><th>Xã, phường</th><th>Link</th><th></th></tr></thead><tbody>
+    ${S.dm.xa.map(x => { const url = appBase() + "?k=" + encodeURIComponent(keys[x.ma] || ""); return `<tr><td>${esc(x.ten)}</td><td style="word-break:break-all"><a href="${esc(url)}" target="_blank">${esc(url)}</a></td>
+      <td style="white-space:nowrap"><button class="btn s" data-cp="${esc(url)}">Chép</button> <button class="btn s d" data-rs="${x.ma}">Đổi mã</button></td></tr>`; }).join("")}</tbody></table></div>
+    <div class="bar" style="margin-top:10px"><button class="btn" id="cpAll">Chép tất cả (gửi Zalo, email)</button></div>`;
+    document.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => copyText(b.dataset.cp, "Đã chép link"));
+    $("#cpAll").onclick = () => copyText(S.dm.xa.map(x => x.ten + ": " + appBase() + "?k=" + keys[x.ma]).join("\n"), "Đã chép 83 link");
+    document.querySelectorAll("[data-rs]").forEach(b => b.onclick = async () => {
+      if (!(await ask("Đổi mã của " + IX.xa[b.dataset.rs].ten + "? Link cũ sẽ không dùng được nữa.", "Đổi mã"))) return;
+      const j = await apiPost({action: "resetKey", xa: b.dataset.rs}); if (j.ok) show(j.keys); else toast(j.error, 1);
+    });
+  };
+  try { const j = await apiPost({action: "keys"}); if (j.ok) show(j.keys); else $("#kl").textContent = j.error; } catch (e){ $("#kl").textContent = e.message; }
+}
+
+/* ---------------- Xuất file rà soát trường học theo đúng file mẫu TT 100 ---------------- */
+async function exportTT100(xas){
+  try { await loadExcelJS(); } catch (e){ toast(e.message, 1); return; }
+  const base = MAPS.replace(/maps\/$/, "");
+  let buf;
+  try { const r = await fetch(base + "mau/mau_ra_soat_truong_tt100.xlsx"); if (!r.ok) throw new Error(r.status); buf = await r.arrayBuffer(); }
+  catch (e){ toast("Không tải được file mẫu (" + e.message + ")", 1); return; }
+  const wb = new ExcelJS.Workbook(); await wb.xlsx.load(buf);
+  const now = new Date().toLocaleDateString("vi-VN");
+  let nTam = 0, nDone = 0, nAll = 0;
+  LOAI_ORDER.forEach(L => {
+    const sc = R.KK[L], ws = wb.getWorksheet(sc.sheet); if (!ws) return;
+    const list = xas.flatMap(ma => (IX.truongXa[ma] || []).filter(r => r.loai === L));
+    const kr = R.KR[L];
+    sc.cols.forEach(([c, , , , note]) => { if (note) ws.getCell(c + "5").note = note; });
+    list.forEach((t, i) => {
+      const row = 8 + i;
+      ws.getCell("A" + row).value = i + 1; ws.getCell("B" + row).value = IX.xa[t.xa].ten; ws.getCell("C" + row).value = t.ten;
+      sc.cols.forEach(([c, , , ty]) => {
+        const cell = ws.getCell(c + row);
+        if (ty === "calc") cell.value = {formula: `IF(C${row}="","",1+N(${kr.ph}${row})+N(${kr.le}${row}))`, result: R.tongDiem(t)};
+        else { const v = (t.kk || {})[c]; cell.value = v === null || v === undefined || v === "" ? null : v;
+          // gán kiểu mới (ExcelJS dùng chung đối tượng kiểu giữa các ô)
+          if (!t.daRS && (t.tam || []).includes(c)){ cell.style = Object.assign({}, cell.style, {fill: {type: "pattern", pattern: "solid", fgColor: {argb: "FFFFC7CE"}}}); nTam++; } }
+      });
+      nAll++; if (t.daRS) nDone++;
+    });
+    ws.getCell("A3").value = `Số liệu xã, phường rà soát trên CSDL thôn, TDP và trường học (${xas.length === 1 ? IX.xa[xas[0]].ten : xas.length + " xã, phường"}), xuất ngày ${now}. `
+      + `Ô tô ĐỎ NHẠT: số liệu tạm tính, trường chưa được xã xác nhận đã rà soát. Quy ước: lớp TH mặc định 2 buổi/ngày; lớp THCS tạm 1 buổi; trường nội trú, bán trú dân tộc học 2 buổi.`;
+  });
+  const out = await wb.xlsx.writeBuffer();
+  const name = xas.length === 1 ? "Ra soat truong TT100 - " + IX.xa[xas[0]].ten.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D") + ".xlsx" : "Ra soat truong TT100 - 83 xa.xlsx";
+  await saveBlob(new Blob([out], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), name);
+  toast(`Đã tạo ${name}: ${nDone}/${nAll} trường đã rà soát`);
+}
+async function saveBlob(blob, name){
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl){ try { await dl.save({filename: name, data: blob}); } catch (e){ if (e && e.code !== "declined") toast("Không tải được file: " + (e.message || e.code), 1); } return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+}
+
+/* =====================================================================
+   XUẤT EXCEL THEO MẪU PHỤ LỤC (ExcelJS, tải khi cần)
+   ===================================================================== */
+function loadExcelJS(){
+  if (window.ExcelJS) return Promise.resolve();
+  return new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; s.onload = ok; s.onerror = () => no(new Error("Không tải được thư viện Excel")); document.head.appendChild(s); });
+}
+const FONT = "Times New Roman";
+const thin = {style: "thin"}, BORDER = {top: thin, left: thin, bottom: thin, right: thin};
+function sheetHead(ws, ncol, pl, title, xaLabel, ngay, widths){
+  ws.columns = widths.map(w => ({width: w}));
+  const L = ws.getColumn(ncol).letter;
+  const line = (r, text, o = {}) => { ws.mergeCells(`A${r}:${L}${r}`); const c = ws.getCell(`A${r}`); c.value = text; c.font = Object.assign({name: FONT, size: 13, bold: true}, o.font || {}); c.alignment = {horizontal: o.left ? "left" : "center", vertical: "middle", wrapText: true}; };
+  line(1, pl); line(2, title); line(3, "(Kèm theo Công văn số        /SNV-XDCQ ngày      /     /2026 của Sở Nội vụ)", {font: {bold: false, italic: true, size: 12}});
+  const half = Math.ceil(ncol / 2), H = ws.getColumn(half + 1).letter;
+  ws.mergeCells(`A5:${ws.getColumn(half).letter}5`); ws.getCell("A5").value = xaLabel; ws.getCell("A5").font = {name: FONT, size: 12, bold: true};
+  ws.mergeCells(`${H}5:${L}5`); ws.getCell(`${H}5`).value = ngay; ws.getCell(`${H}5`).font = {name: FONT, size: 12, italic: true}; ws.getCell(`${H}5`).alignment = {horizontal: "right"};
+  ws.pageSetup = {orientation: "landscape", paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: {left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2}, printTitlesRow: "7:8"};
+  ws.views = [{state: "frozen", ySplit: 8}];
+}
+function headerRows(ws, heads, nums){
+  const h = ws.getRow(7), n = ws.getRow(8);
+  heads.forEach((t, i) => { const c = h.getCell(i + 1); c.value = t; c.font = {name: FONT, size: 12, bold: true}; c.alignment = {horizontal: "center", vertical: "middle", wrapText: true}; c.border = BORDER; c.fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FFD9E2F3"}}; });
+  nums.forEach((t, i) => { const c = n.getCell(i + 1); c.value = t; c.font = {name: FONT, size: 11, italic: true}; c.alignment = {horizontal: "center"}; c.border = BORDER; });
+  h.height = 66;
+}
+function dataRow(ws, r, vals, opt = {}){
+  const row = ws.getRow(r);
+  vals.forEach((v, i) => { const c = row.getCell(i + 1); c.value = v === null || v === undefined ? "" : v; c.font = {name: FONT, size: 12, bold: !!opt.bold}; c.border = BORDER;
+    c.alignment = {vertical: "middle", wrapText: true, horizontal: (opt.center || []).includes(i) ? "center" : undefined};
+    if (opt.fill) c.fill = {type: "pattern", pattern: "solid", fgColor: {argb: opt.fill}}; });
+  return row;
+}
+function footnotes(ws, r, ncol, notes){
+  const L = ws.getColumn(ncol).letter;
+  notes.forEach((t, i) => { ws.mergeCells(`A${r + i}:${L}${r + i}`); const c = ws.getCell(`A${r + i}`); c.value = t; c.font = {name: FONT, size: 11, italic: true}; c.alignment = {wrapText: true, vertical: "top"}; ws.getRow(r + i).height = 30; });
+}
+function xaHeader(ws, r, ncol, text){ const L = ws.getColumn(ncol).letter; ws.mergeCells(`A${r}:${L}${r}`); const c = ws.getCell(`A${r}`); c.value = text; c.font = {name: FONT, size: 12, bold: true}; c.fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FFEEF2F8"}}; c.border = BORDER; }
+
+async function exportXlsx(xas){
+  try { await loadExcelJS(); } catch (e){ toast(e.message, 1); return; }
+  const many = xas.length > 1, xaLabel = many ? `Tổng hợp ${xas.length} xã, phường` : "Xã (phường): " + IX.xa[xas[0]].ten.replace(/^(Xã|Phường)\s+/, "");
+  const wb = new ExcelJS.Workbook(); wb.creator = "Sở Nội vụ TP Đà Nẵng";
+  const per = r => [r.hoTen, r.namSinh, r.gioiTinh, r.dangVien ? "x" : "", r.trinhDo, r.ngheNghiep, r.kiemNhiem];
+
+  // ---- PL I
+  let ws = wb.addWorksheet("PL I - Truong thon, TTDP");
+  sheetHead(ws, 17, "PHỤ LỤC I", "DANH SÁCH BÍ THƯ CHI BỘ, TRƯỞNG BAN CÔNG TÁC MẶT TRẬN, TRƯỞNG THÔN, TỔ TRƯỞNG TỔ DÂN PHỐ", xaLabel, "Số liệu tính đến hết ngày 30/11/2026",
+    [5, 22, 11, 17, 22, 8, 7, 8, 15, 15, 16, 9, 13, 13, 15, 11, 10]);
+  headerRows(ws, ["TT", "Thôn, tổ dân phố", "Quy mô hộ gia đình", "Chức danh", "Họ và tên", "Năm sinh", "Giới tính", "Đảng viên (x)", "Trình độ học vấn, chuyên môn", "Nghề nghiệp hiện nay", "Chức danh kiêm nhiệm", "Tái cử / Mới", "Số điện thoại", "Ghi chú", "Hình thức bầu (1)", "Số đại diện hộ tán thành", "Tỷ lệ tán thành (2)"],
+    ["(1)", "(2)", "(3)", "", "(4)", "(5)", "(6)", "(7)", "(8)", "(9)", "(10)", "(11)", "(12)", "(13)", "(14)", "(15)", "(16)"]);
+  let r = 9;
+  // hàng: TT, thôn, tổng ĐD, chức danh, họ tên.. kiêm nhiệm (7), tái cử, sđt, ghi chú, hình thức, số tán thành, tỷ lệ
+  for (const ma of xas){
+    if (many){ xaHeader(ws, r, 17, IX.xa[ma].ten); r++; }
+    (IX.thonXa[ma] || []).forEach((t, i) => {
+      const top = r;
+      R.CD1.forEach(c => {
+        const p = IX.pl1[t.id + "|" + c.ma] || {};
+        const ratio = c.ma === "TT" ? R.tyLe(p, t) : null;
+        const row = dataRow(ws, r, [i + 1, t.ten, t.soHo, c.ten, ...per(p), p.taiCu, p.sdt, p.ghiChu, c.ma === "TT" ? p.hinhThuc : "", c.ma === "TT" ? p.soTanThanh : "", ratio], {center: [0, 5, 6, 7, 11]});
+        if (ratio !== null){ row.getCell(17).numFmt = "0.0%"; if (ratio <= 0.5) row.getCell(17).font = {name: FONT, size: 12, color: {argb: "FFC00000"}, bold: true}; }
+        r++;
+      });
+      ["A", "B", "C"].forEach(L => ws.mergeCells(`${L}${top}:${L}${r - 1}`));
+    });
+  }
+  footnotes(ws, r + 1, 17, ["(1) Ghi: “Giơ tay”, “Bỏ phiếu kín” hoặc “Phát phiếu lấy ý kiến hộ gia đình”.",
+    "(2) Tỷ lệ tán thành = số đại diện hộ gia đình tán thành / quy mô hộ gia đình của thôn, tổ dân phố (phải trên 50%)."]);
+
+  // ---- PL II
+  ws = wb.addWorksheet("PL II - Pho va nguoi tham gia");
+  sheetHead(ws, 12, "PHỤ LỤC II", "DANH SÁCH PHÓ TRƯỞNG THÔN, TỔ PHÓ TỔ DÂN PHỐ VÀ CÁC CHỨC DANH NGƯỜI THAM GIA HOẠT ĐỘNG Ở THÔN, TỔ DÂN PHỐ", xaLabel, "Số liệu tính đến hết ngày 15/11/2026",
+    [5, 24, 26, 24, 8, 7, 8, 16, 16, 18, 13, 14]);
+  headerRows(ws, ["TT", "Thôn, tổ dân phố", "Chức danh (1)", "Họ và tên", "Năm sinh", "Giới tính", "Đảng viên (x)", "Trình độ chuyên môn", "Nghề nghiệp hiện nay", "Kiêm nhiệm chức danh khác (nếu có)", "Số điện thoại", "Ghi chú"],
+    ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)", "(9)", "(10)", "(11)", "(12)"]);
+  r = 9;
+  for (const ma of xas){
+    if (many){ if (!(IX.thonXa[ma] || []).some(t => (IX.pl2[t.id] || []).length)) continue; xaHeader(ws, r, 12, IX.xa[ma].ten); r++; }
+    let k = 0;
+    (IX.thonXa[ma] || []).forEach(t => {
+      const ps = IX.pl2[t.id] || []; if (!ps.length) return;
+      k++; const top = r;
+      ps.forEach(p => { dataRow(ws, r, [k, t.ten, p.chucDanh, ...per(p), p.sdt, p.ghiChu], {center: [0, 4, 5, 6]}); r++; });
+      if (r - 1 > top) ["A", "B"].forEach(L => ws.mergeCells(`${L}${top}:${L}${r - 1}`));
+    });
+  }
+  footnotes(ws, r + 1, 12, ["(1) Ghi đúng tên chức danh: Phó Trưởng thôn, Tổ phó tổ dân phố và các chức danh người tham gia hoạt động theo Nghị quyết số 53/2026/NQ-HĐND ngày 29/6/2026 của HĐND thành phố.",
+    "Số lượng bố trí tại mỗi thôn, tổ dân phố không vượt quá số lượng tối đa theo Nghị quyết số 53/2026/NQ-HĐND; Phó Trưởng thôn, Tổ phó được lựa chọn sau khi Trưởng thôn, Tổ trưởng được UBND cấp xã công nhận."]);
+
+  // ---- PL III
+  ws = wb.addWorksheet("PL III - Chua bau, lam thoi");
+  sheetHead(ws, 7, "PHỤ LỤC III", "DANH SÁCH THÔN, TỔ DÂN PHỐ CHƯA BẦU ĐƯỢC CÁC CHỨC DANH", xaLabel, "Số liệu tính đến hết ngày 15/11/2026", [5, 26, 22, 34, 26, 22, 34]);
+  headerRows(ws, ["TT", "Thôn, tổ dân phố", "Tình trạng (1)", "Nguyên nhân", "Người được chỉ định lâm thời", "Dự kiến thời gian bầu / bầu lại", "Đề xuất, kiến nghị"], ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)"]);
+  r = 9;
+  for (const ma of xas){
+    const items = (IX.thonXa[ma] || []).filter(t => IX.pl3[t.id]);
+    if (many){ if (!items.length) continue; xaHeader(ws, r, 7, IX.xa[ma].ten); r++; }
+    items.forEach((t, i) => { const p = IX.pl3[t.id]; dataRow(ws, r, [i + 1, t.ten, p.tinhTrang, p.nguyenNhan, p.lamThoi, p.duKien, p.deXuat], {center: [0]}); r++; });
+  }
+  if (r === 9){ dataRow(ws, r, ["", "Không có", "", "", "", "", ""]); r++; }
+  footnotes(ws, r + 1, 7, ["(1) Ghi: “Chưa tổ chức bầu”, “Bầu lại”, “Phát phiếu lấy ý kiến chưa đạt”, “Lâm thời”, “Điều chỉnh nhiệm kỳ”.",
+    "(2) Điều chỉnh nhiệm kỳ: ghi “rút ngắn” hoặc “kéo dài” kèm số tháng; trường hợp trên 06 tháng nêu căn cứ xác định thời điểm kết thúc nhiệm kỳ, lý do và đề xuất. Thời gian lâm thời không quá 06 tháng kể từ ngày có quyết định chỉ định."]);
+
+  // ---- chữ ký (bản của xã)
+  if (!many){
+    const tt = IX.tt[xas[0]] || {};
+    wb.worksheets.forEach(w => { const last = w.rowCount + 2; const L = w.columnCount; const c1 = w.getCell(last, 2); c1.value = "NGƯỜI LẬP BIỂU"; c1.font = {name: FONT, size: 12, bold: true};
+      const c2 = w.getCell(last, Math.max(L - 3, 4)); c2.value = "TM. ỦY BAN NHÂN DÂN"; c2.font = {name: FONT, size: 12, bold: true};
+      if (tt.nguoiLap){ const c3 = w.getCell(last + 5, 2); c3.value = tt.nguoiLap + (tt.sdt ? " – " + tt.sdt : ""); c3.font = {name: FONT, size: 12, bold: true}; } });
+  }
+  const buf = await wb.xlsx.writeBuffer();
+  const name = many ? "Tong hop thon TDP truong hoc 83 xa.xlsx" : "Phu luc thon TDP truong hoc - " + IX.xa[xas[0]].ten.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D") + ".xlsx";
+  const blob = new Blob([buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl){ try { await dl.save({filename: name, data: blob}); } catch (e){ if (e && e.code !== "declined") toast("Không tải được file: " + (e.message || e.code), 1); return; } }
+  else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); }
+  toast("Đã tạo file " + name);
+}
+
+start();
+</script>
+</body>
+</html>
